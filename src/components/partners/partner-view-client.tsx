@@ -9,6 +9,7 @@ import type { Interest } from "@/lib/profile/types";
 import { localizedInterestLabel } from "@/lib/interests/label";
 import { PageHeader } from "@/components/layout/page-header";
 import { MapView, type MapPoint } from "@/components/map/map-view";
+import { PartnerReviews } from "@/components/partners/partner-reviews";
 import { PhotoLightbox } from "@/components/media/photo-lightbox";
 import { ShareToFriendModal } from "@/components/social/share-to-friend-modal";
 import {
@@ -206,6 +207,8 @@ export function PartnerViewClient({
             </div>
           </div>
         )}
+
+        <PartnerReviews listingId={listing.id} userId={userId} />
 
         {mapPoints.length > 0 && (
           <MapView

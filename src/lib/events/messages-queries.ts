@@ -22,7 +22,8 @@ export async function sendEventMessage(
   eventId: string,
   senderId: string,
   content: string,
-  replyToId?: string | null
+  replyToId?: string | null,
+  imageUrls: string[] = []
 ): Promise<EventMessageRow> {
   const { data, error } = await supabase
     .from("event_messages")
@@ -31,6 +32,7 @@ export async function sendEventMessage(
       sender_id: senderId,
       content,
       reply_to_id: replyToId ?? null,
+      image_urls: imageUrls,
     })
     .select("*")
     .single();
@@ -87,4 +89,27 @@ export async function removeEventMessageReaction(
     .eq("message_id", messageId)
     .eq("user_id", userId);
   if (error) throw error;
+}
+
+// Photos jointes aux messages : bucket public event-chat-photos, un dossier
+// par utilisateur ({user_id}/...), comme "avatars".
+export async function uploadEventChatPhoto(
+  supabase: Client,
+  userId: string,
+  blob: Blob
+): Promise<string> {
+  const path = `${userId}/${crypto.randomUUID()}.jpg`;
+  const { error } = await supabase.storage
+    .from("event-chat-photos")
+    .upload(path, blob, { contentType: "image/jpeg" });
+  if (error) throw error;
+  return supabase.storage.from("event-chat-photos").getPublicUrl(path).data.publicUrl;
+}
+
+export async function removeEventChatPhoto(supabase: Client, url: string) {
+  const marker = "/event-chat-photos/";
+  const index = url.indexOf(marker);
+  if (index === -1) return;
+  const path = decodeURIComponent(url.slice(index + marker.length));
+  await supabase.storage.from("event-chat-photos").remove([path]);
 }

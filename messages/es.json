@@ -573,6 +573,18 @@
       "addBusiness": "Agregar mi negocio"
     }
   },
+  "PartnerReviews": {
+    "title": "Danos tu opinión",
+    "placeholder": "Comparte tu experiencia: ¿qué viste o hiciste?",
+    "photoAdd": "Añadir",
+    "photoError": "La subida falló. Inténtalo de nuevo.",
+    "photoRemove": "Quitar esta foto",
+    "photoOpen": "Ampliar la foto",
+    "publish": "Publicar",
+    "sendError": "Ha ocurrido un error. Inténtalo de nuevo.",
+    "empty": "Aún no hay opiniones. ¡Sé la primera persona en compartir tu experiencia!",
+    "delete": "Eliminar"
+  },
   "Partners": {
     "form": {
       "createTitle": "Agregar una actividad",
@@ -733,7 +745,7 @@
       "shareSendButton": "Enviar",
       "shareSentNotice": "¡Evento compartido!",
       "shareMessage": "Mira este evento: {title}\n{url}",
-      "chatTitle": "Chat",
+      "chatTitle": "Danos tu opinión",
       "chatLockedNotice": "Inscríbete para acceder al chat.",
       "cancel": "Cancelar",
       "editEventButton": "Editar el evento",
@@ -754,6 +766,13 @@
     },
     "noMessagesYet": "Aún no hay mensajes.",
     "messagePlaceholder": "Escribe un mensaje...",
+    "chatPhotoAdd": "Añadir",
+    "chatPhotoError": "La subida falló. Inténtalo de nuevo.",
+    "chatPhotoRemove": "Quitar esta foto",
+    "chatPhotoOpen": "Ampliar la foto",
+    "chatPhotoClose": "Cerrar",
+    "chatPhotoPrev": "Foto anterior",
+    "chatPhotoNext": "Foto siguiente",
     "send": "Enviar",
     "today": "Hoy",
     "yesterday": "Ayer",

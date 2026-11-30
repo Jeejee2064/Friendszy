@@ -573,6 +573,18 @@
       "addBusiness": "Add my business"
     }
   },
+  "PartnerReviews": {
+    "title": "Share your thoughts",
+    "placeholder": "Share your experience: what did you see or do?",
+    "photoAdd": "Add",
+    "photoError": "Upload failed. Try again.",
+    "photoRemove": "Remove this photo",
+    "photoOpen": "Enlarge photo",
+    "publish": "Post",
+    "sendError": "Something went wrong. Try again.",
+    "empty": "No reviews yet. Be the first to share your experience!",
+    "delete": "Delete"
+  },
   "Partners": {
     "form": {
       "createTitle": "Add an activity",
@@ -733,7 +745,7 @@
       "shareSendButton": "Send",
       "shareSentNotice": "Event shared!",
       "shareMessage": "Check out this event: {title}\n{url}",
-      "chatTitle": "Chat",
+      "chatTitle": "Share your thoughts",
       "chatLockedNotice": "Register to access the chat.",
       "cancel": "Cancel",
       "editEventButton": "Edit event",
@@ -754,6 +766,13 @@
     },
     "noMessagesYet": "No messages yet.",
     "messagePlaceholder": "Write a message...",
+    "chatPhotoAdd": "Add",
+    "chatPhotoError": "Upload failed. Try again.",
+    "chatPhotoRemove": "Remove this photo",
+    "chatPhotoOpen": "Enlarge photo",
+    "chatPhotoClose": "Close",
+    "chatPhotoPrev": "Previous photo",
+    "chatPhotoNext": "Next photo",
     "send": "Send",
     "today": "Today",
     "yesterday": "Yesterday",

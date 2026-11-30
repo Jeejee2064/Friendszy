@@ -573,6 +573,18 @@
       "addBusiness": "Ajouter mon commerce"
     }
   },
+  "PartnerReviews": {
+    "title": "Donne ton avis",
+    "placeholder": "Partage ton expérience : qu'as-tu vu ou fait ?",
+    "photoAdd": "Ajouter",
+    "photoError": "Le téléversement a échoué. Réessaie.",
+    "photoRemove": "Retirer cette photo",
+    "photoOpen": "Agrandir la photo",
+    "publish": "Publier",
+    "sendError": "Une erreur est survenue. Réessaie.",
+    "empty": "Aucun avis pour l'instant. Sois la première personne à partager ton expérience !",
+    "delete": "Supprimer"
+  },
   "Partners": {
     "form": {
       "createTitle": "Ajouter une activité",
@@ -733,7 +745,7 @@
       "shareSendButton": "Envoyer",
       "shareSentNotice": "Événement partagé !",
       "shareMessage": "Regarde cet événement : {title}\n{url}",
-      "chatTitle": "Discussion",
+      "chatTitle": "Donne ton avis",
       "chatLockedNotice": "Inscris-toi pour accéder à la discussion.",
       "cancel": "Annuler",
       "editEventButton": "Modifier l'événement",
@@ -754,6 +766,13 @@
     },
     "noMessagesYet": "Aucun message pour l'instant.",
     "messagePlaceholder": "Écris un message...",
+    "chatPhotoAdd": "Ajouter",
+    "chatPhotoError": "Le téléversement a échoué. Réessaie.",
+    "chatPhotoRemove": "Retirer cette photo",
+    "chatPhotoOpen": "Agrandir la photo",
+    "chatPhotoClose": "Fermer",
+    "chatPhotoPrev": "Photo précédente",
+    "chatPhotoNext": "Photo suivante",
     "send": "Envoyer",
     "today": "Aujourd'hui",
     "yesterday": "Hier",

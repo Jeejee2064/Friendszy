@@ -11,11 +11,14 @@ import {
   listEventMessageReactions,
   setEventMessageReaction,
   removeEventMessageReaction,
+  uploadEventChatPhoto,
+  removeEventChatPhoto,
 } from "@/lib/events/messages-queries";
 import { removeEventMessage } from "@/lib/events/queries";
 import type { EventMessageRow, EventMessageReactionRow } from "@/lib/events/types";
 import { getProfilesByIds } from "@/lib/profile/queries";
 import type { ProfileSummary } from "@/lib/profile/types";
+import { PhotoPicker } from "@/components/media/photo-picker";
 import { EventMessageBubble } from "@/components/events/event-message-bubble";
 import { ReplyPreviewBar } from "@/components/chat/reply-preview-bar";
 import { TypingIndicator } from "@/components/chat/typing-indicator";
@@ -63,6 +66,7 @@ export function EventChatPane({
   const [replyingTo, setReplyingTo] = useState<EventMessageRow | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [content, setContent] = useState("");
+  const [photos, setPhotos] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
   const [typingUserIds, setTypingUserIds] = useState<string[]>([]);
   // Garde-fou explicite, indépendant de tout ce qui se passe côté
@@ -483,19 +487,29 @@ export function EventChatPane({
   async function handleSend(e: FormEvent) {
     e.preventDefault();
     const text = content.trim();
-    if (!text || sending) return;
+    if ((!text && photos.length === 0) || sending) return;
 
+    const sentPhotos = photos;
     setSending(true);
     setContent("");
+    setPhotos([]);
     stopTyping();
     const replyToId = replyingTo?.id ?? null;
     setReplyingTo(null);
     try {
       const supabase = createClient();
-      const sent = await sendEventMessage(supabase, eventId, userId, text, replyToId);
+      const sent = await sendEventMessage(
+        supabase,
+        eventId,
+        userId,
+        text,
+        replyToId,
+        sentPhotos
+      );
       setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
     } catch {
       setContent(text);
+      setPhotos(sentPhotos);
     } finally {
       setSending(false);
     }
@@ -588,6 +602,10 @@ export function EventChatPane({
                   youLabel={tCommon("you")}
                   viewEventLabel={tCommon("viewEvent")}
                   viewPartnerLabel={tCommon("viewPartner")}
+                  openPhotoLabel={t("chatPhotoOpen")}
+                  closePhotoLabel={t("chatPhotoClose")}
+                  prevPhotoLabel={t("chatPhotoPrev")}
+                  nextPhotoLabel={t("chatPhotoNext")}
                 />
               </div>
             );
@@ -618,7 +636,18 @@ export function EventChatPane({
         />
       )}
 
-      <form onSubmit={handleSend} className="chat-composer flex items-end gap-2 border-t border-border px-4 pt-4">
+      <form onSubmit={handleSend} className="chat-composer flex flex-col gap-2 border-t border-border px-4 pt-4">
+        <PhotoPicker
+          upload={(blob) => uploadEventChatPhoto(createClient(), userId, blob)}
+          remove={(url) => removeEventChatPhoto(createClient(), url)}
+          value={photos}
+          onChange={setPhotos}
+          addLabel={t("chatPhotoAdd")}
+          errorLabel={t("chatPhotoError")}
+          removeLabel={t("chatPhotoRemove")}
+          maxPhotos={4}
+        />
+        <div className="flex items-end gap-2">
         <textarea
           ref={messageInputRef}
           rows={1}
@@ -636,12 +665,13 @@ export function EventChatPane({
         />
         <button
           type="submit"
-          disabled={sending || !content.trim()}
+          disabled={sending || (!content.trim() && photos.length === 0)}
           className="rounded-full px-6 py-2.5 font-bold text-white disabled:opacity-60"
           style={{ backgroundImage: "var(--grad)" }}
         >
           {t("send")}
         </button>
+        </div>
       </form>
     </div>
   );

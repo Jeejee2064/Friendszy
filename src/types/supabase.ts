@@ -404,6 +404,7 @@ export type Database = {
           created_at: string
           event_id: string
           id: string
+          image_urls: string[]
           removed_at: string | null
           removed_by: string | null
           reply_to_id: string | null
@@ -414,6 +415,7 @@ export type Database = {
           created_at?: string
           event_id: string
           id?: string
+          image_urls?: string[]
           removed_at?: string | null
           removed_by?: string | null
           reply_to_id?: string | null
@@ -424,6 +426,7 @@ export type Database = {
           created_at?: string
           event_id?: string
           id?: string
+          image_urls?: string[]
           removed_at?: string | null
           removed_by?: string | null
           reply_to_id?: string | null
@@ -1360,6 +1363,48 @@ export type Database = {
             columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_reviews: {
+        Row: {
+          author_id: string
+          content: string
+          created_at: string
+          id: string
+          image_urls: string[]
+          listing_id: string
+        }
+        Insert: {
+          author_id: string
+          content?: string
+          created_at?: string
+          id?: string
+          image_urls?: string[]
+          listing_id: string
+        }
+        Update: {
+          author_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          image_urls?: string[]
+          listing_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_reviews_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_reviews_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "partner_listings"
             referencedColumns: ["id"]
           },
         ]

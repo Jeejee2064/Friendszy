@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { PhotoLightbox } from "@/components/media/photo-lightbox";
 import type { EventMessageRow, EventMessageReactionRow } from "@/lib/events/types";
 import type { ProfileSummary } from "@/lib/profile/types";
 import { MessageContextMenu } from "@/components/chat/message-context-menu";
@@ -30,6 +34,10 @@ export function EventMessageBubble({
   youLabel,
   viewEventLabel,
   viewPartnerLabel,
+  openPhotoLabel,
+  closePhotoLabel,
+  prevPhotoLabel,
+  nextPhotoLabel,
 }: {
   message: EventMessageRow;
   isMine: boolean;
@@ -54,7 +62,12 @@ export function EventMessageBubble({
   youLabel: string;
   viewEventLabel: string;
   viewPartnerLabel: string;
+  openPhotoLabel: string;
+  closePhotoLabel: string;
+  prevPhotoLabel: string;
+  nextPhotoLabel: string;
 }) {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const isRemoved = !!message.removed_at;
   const sharedLink = !isRemoved ? extractSharedLink(message.content) : null;
   const senderName = sender?.full_name
@@ -114,6 +127,29 @@ export function EventMessageBubble({
                 />
               )}
               {isRemoved ? removedLabel : sharedLink?.text || message.content}
+              {!isRemoved && message.image_urls?.length > 0 && (
+                <div
+                  className={`${message.content ? "mt-2" : ""} grid gap-1 ${
+                    message.image_urls.length > 1 ? "grid-cols-2" : "grid-cols-1"
+                  }`}
+                >
+                  {message.image_urls.map((url, i) => (
+                    <button
+                      key={url}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setLightboxIndex(i);
+                      }}
+                      aria-label={openPhotoLabel}
+                      className="overflow-hidden rounded-lg"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt="" loading="lazy" className="max-h-56 w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
               {!isRemoved && sharedLink && (
                 <div>
                   <SharedLinkCard
@@ -142,6 +178,17 @@ export function EventMessageBubble({
       </div>
       {!isRemoved && (
         <ReactionPills reactions={reactions} myUserId={myUserId} onToggle={onToggleReaction} />
+      )}
+      {lightboxIndex !== null && (
+        <PhotoLightbox
+          photos={message.image_urls}
+          index={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onNavigate={setLightboxIndex}
+          closeLabel={closePhotoLabel}
+          prevLabel={prevPhotoLabel}
+          nextLabel={nextPhotoLabel}
+        />
       )}
       {showTime && <span className="mt-1 px-1 text-xs text-muted">{time}</span>}
     </div>
