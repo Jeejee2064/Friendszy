@@ -249,7 +249,7 @@ export function GroupInterestSelect({
           </div>
 
           {/* Mobile: full-screen panel */}
-          <div className="fixed inset-0 z-50 flex flex-col bg-card md:hidden">
+          <div className="native-panel fixed inset-0 z-50 flex flex-col bg-card md:hidden">
             <div className="flex items-center justify-between border-b border-border p-4">
               <span className="font-bold text-text">{tGroups("filterByInterestTab")}</span>
               <button

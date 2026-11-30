@@ -118,7 +118,7 @@ export function GroupCitySelect({
         placeholder={tGroups("citiesPlaceholder")}
         className="w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm outline-none focus:border-teal2"
       />
-      <div className="flex max-h-56 flex-wrap gap-2 overflow-y-auto">
+      <div className="flex flex-wrap gap-2 md:max-h-56 md:overflow-y-auto">
         {visibleCities.length === 0 ? (
           <p className="py-2 text-sm text-muted">{tGroups("inviteNoResults")}</p>
         ) : (
@@ -158,7 +158,7 @@ export function GroupCitySelect({
           </div>
 
           {/* Mobile: full-screen panel */}
-          <div className="fixed inset-0 z-50 flex flex-col bg-card md:hidden">
+          <div className="native-panel fixed inset-0 z-50 flex flex-col bg-card md:hidden">
             <div className="flex items-center justify-between border-b border-border p-4">
               <span className="font-bold text-text">{tGroups("filterByCityTab")}</span>
               <button
