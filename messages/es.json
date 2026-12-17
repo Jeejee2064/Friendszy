@@ -330,6 +330,7 @@
   },
   "Groups": {
     "title": "Grupos",
+    "mapTab": "🗺️ Mapa",
     "createGroup": "Crear un grupo",
     "discoverTab": "Descubrir",
     "myGroupsTab": "Mis grupos",
@@ -508,6 +509,7 @@
     "kindEvent": "Evento",
     "kindPartner": "Socio",
     "kindPerson": "Miembro",
+    "kindGroup": "Grupo",
     "openNow": "Abierto ahora",
     "closedNow": "Cerrado"
   },

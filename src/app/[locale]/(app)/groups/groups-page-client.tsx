@@ -3,7 +3,7 @@
 import { StaggerList } from "@/components/ui/stagger-list";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -21,9 +21,11 @@ import { getCities, type CityOption } from "@/lib/search/cities";
 import { GroupInterestSelect } from "@/components/groups/group-interest-select";
 import { GroupCitySelect } from "@/components/groups/group-city-select";
 import { GroupCard } from "@/components/groups/group-card";
+import { localizedInterestLabel } from "@/lib/interests/label";
+import { MapView, type MapPoint } from "@/components/map/map-view";
 import { TabButton } from "@/components/ui/tab-button";
 
-type Tab = "discover" | "mine";
+type Tab = "discover" | "mine" | "map";
 type DiscoverFilterMode = "name" | "interest" | "city";
 
 type MyGroupItem = {
@@ -88,14 +90,17 @@ export function GroupsPageClient({
   myInterestIds,
   initialDiscoverGroups,
   myGroups,
+  cityCoords,
 }: {
   userId: string;
   interests: Interest[];
   myInterestIds: number[];
   initialDiscoverGroups: GroupCardData[];
   myGroups: MyGroupItem[];
+  cityCoords: Record<number, { latitude: number; longitude: number }>;
 }) {
   const t = useTranslations("Groups");
+  const locale = useLocale();
   const [tab, setTab] = useState<Tab>("discover");
   const [filterMode, setFilterMode] = useState<DiscoverFilterMode>("name");
   const [name, setName] = useState("");
@@ -131,6 +136,29 @@ export function GroupsPageClient({
     return () => clearTimeout(timeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, name, interestId, cityId]);
+
+  // One pin per (group, city) — a group open to several cities shows on each.
+  const groupPoints: MapPoint[] = groups.flatMap((group) =>
+    group.cities.flatMap((city) => {
+      const coords = cityCoords[city.id];
+      if (!coords) return [];
+      const point: MapPoint = {
+        id: `${group.id}:${city.id}`,
+        kind: "group",
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+        title: group.name,
+        imageUrl: group.avatar_url,
+        href: `/groups/${group.id}`,
+        categoryLabel: group.interest
+          ? `${group.interest.emoji ? `${group.interest.emoji} ` : ""}${localizedInterestLabel(group.interest, locale)}`
+          : null,
+        description: city.name,
+        infoLine: t("memberCount", { count: group.memberCount }),
+      };
+      return [point];
+    })
+  );
 
   async function handleRequestJoin(groupId: string) {
     setRequestingId(groupId);
@@ -169,9 +197,18 @@ export function GroupsPageClient({
         <TabButton active={tab === "mine"} onClick={() => setTab("mine")}>
           {t("myGroupsTab")}
         </TabButton>
+        <TabButton active={tab === "map"} onClick={() => setTab("map")}>
+          {t("mapTab")}
+        </TabButton>
       </div>
 
-      {tab === "discover" ? (
+      {tab === "map" ? (
+        <MapView
+          points={groupPoints}
+          height="70vh"
+          className="overflow-hidden rounded-2xl border border-border"
+        />
+      ) : tab === "discover" ? (
         <div className="flex flex-col gap-4">
           <div className="rounded-2xl border border-border bg-card p-3">
             <div className="mb-3 flex gap-4 border-b border-border">

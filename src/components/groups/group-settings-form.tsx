@@ -142,7 +142,11 @@ export function GroupSettingsForm({
           <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted">
             {t("citiesStepTitle")}
           </p>
-          <GroupCitySelect value={form.cityIds} onChange={(ids) => update("cityIds", ids)} />
+          <GroupCitySelect
+            collapsible
+            value={form.cityIds}
+            onChange={(ids) => update("cityIds", ids)}
+          />
         </div>
 
         <div className="mt-4">

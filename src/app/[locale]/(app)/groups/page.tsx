@@ -13,7 +13,29 @@ import {
 import { getLatestMessagesByGroup } from "@/lib/groups/messages-queries";
 import type { GroupCardData, GroupMemberStatus } from "@/lib/groups/types";
 import { getCitiesList, type CityOption } from "@/lib/search/cities";
+import { geocodeAddress } from "@/lib/geocoding/mapbox";
 import { GroupsPageClient } from "./groups-page-client";
+
+// City coordinates never change: geocode each city once per server process.
+const cityCoordsCache = new Map<number, { latitude: number; longitude: number } | null>();
+
+async function getCityCoords(cities: CityOption[]) {
+  await Promise.all(
+    cities
+      .filter((c) => !cityCoordsCache.has(c.id))
+      .map(async (c) => {
+        const point = await geocodeAddress(c.name);
+        // Failures aren't cached so a transient error retries next load.
+        if (point) cityCoordsCache.set(c.id, point);
+      })
+  );
+  const out: Record<number, { latitude: number; longitude: number }> = {};
+  for (const c of cities) {
+    const p = cityCoordsCache.get(c.id);
+    if (p) out[c.id] = p;
+  }
+  return out;
+}
 
 export default async function GroupsPage({
   params,
@@ -71,6 +93,9 @@ export default async function GroupsPage({
     ),
   ];
 
+  const usedCityIds = new Set(discoverCards.flatMap((c) => c.cities.map((city) => city.id)));
+  const cityCoords = await getCityCoords(cityOptions.filter((c) => usedCityIds.has(c.id)));
+
   const myMembershipRows = await listMyGroups(supabase, user.id);
   const myGroupIds = myMembershipRows.map((m) => m.group_id);
   const [myGroupRows, previewByGroup] = await Promise.all([
@@ -95,6 +120,7 @@ export default async function GroupsPage({
       myInterestIds={myInterestIds}
       initialDiscoverGroups={initialDiscoverGroups}
       myGroups={myGroups}
+      cityCoords={cityCoords}
     />
   );
 }
