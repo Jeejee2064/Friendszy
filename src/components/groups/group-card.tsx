@@ -1,5 +1,6 @@
 "use client";
 
+import { LinkifiedText } from "@/components/ui/linkified-text";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -149,7 +150,7 @@ export function GroupCard({
             </div>
           </div>
           {group.description && (
-            <p className="mt-4 whitespace-pre-wrap text-sm text-text">{group.description}</p>
+            <LinkifiedText text={group.description} className="mt-4 whitespace-pre-wrap text-sm text-text" />
           )}
         </Modal>
       )}

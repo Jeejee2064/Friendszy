@@ -276,8 +276,10 @@ export function MapView({
               // browser's viewport (e.g. on mobile, below a sticky filter
               // bar) — bring the whole container into view first so the
               // recenter below actually lands somewhere visible, instead of
-              // just rearranging pixels off-screen.
-              containerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+              // just rearranging pixels off-screen. "nearest" (not "center")
+              // so a map that's already fully visible doesn't scroll at all —
+              // centering used to push the page's own tabs/header off-screen.
+              containerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
               // Mapbox's own `padding` option is what recenter/fit
               // operations are meant to use to steer clear of chrome
               // overlaid on the map (it's what `fitBounds`'s own `padding`

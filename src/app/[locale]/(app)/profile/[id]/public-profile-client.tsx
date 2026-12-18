@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { getOrCreateConversation } from "@/lib/messages/queries";
-import { addFriend, type FriendshipInfo } from "@/lib/friends/queries";
+import { addFriend, removeFriend, type FriendshipInfo } from "@/lib/friends/queries";
 import { languageLabel, type Interest, type LookingFor } from "@/lib/profile/types";
 import { localizedInterestLabel } from "@/lib/interests/label";
 import type { Database } from "@/types/supabase";
@@ -13,6 +13,7 @@ import type { EventCardData } from "@/lib/events/types";
 import { PageHeader } from "@/components/layout/page-header";
 import { OnlineDot } from "@/components/social/online-dot";
 import { ReportButton } from "@/components/social/report-button";
+import { RemoveFriendButton } from "@/components/social/remove-friend-button";
 import { BlockButton } from "@/components/social/block-button";
 import { PhotoLightbox } from "@/components/media/photo-lightbox";
 import { EventCard } from "@/components/events/event-card";
@@ -51,6 +52,9 @@ export function PublicProfileClient({
   const [added, setAdded] = useState(friendshipInfo !== null);
   const [messaging, setMessaging] = useState(false);
   const [sendingRequest, setSendingRequest] = useState(false);
+  const [friendshipId, setFriendshipId] = useState<string | null>(
+    friendshipInfo?.friendshipId ?? null
+  );
   const [expanded, setExpanded] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -101,6 +105,14 @@ export function PublicProfileClient({
     } finally {
       setSendingRequest(false);
     }
+  }
+
+  async function handleRemoveFriend() {
+    if (!friendshipId) return;
+    const supabase = createClient();
+    await removeFriend(supabase, friendshipId);
+    setAdded(false);
+    setFriendshipId(null);
   }
 
   return (
@@ -288,6 +300,13 @@ export function PublicProfileClient({
                     compact
                   />
                 </div>
+                {added && friendshipId && (
+                  <RemoveFriendButton
+                    name={displayName}
+                    avatarUrl={profile.avatar_url}
+                    onConfirm={handleRemoveFriend}
+                  />
+                )}
               </div>
             </div>
           )}

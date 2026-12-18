@@ -3,7 +3,13 @@ package ca.friendszy.app;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.app.DownloadManager;
+import android.content.Context;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
+import android.webkit.CookieManager;
+import android.webkit.URLUtil;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
@@ -54,6 +60,25 @@ public class MainActivity extends BridgeActivity {
                     runOnUiThread(() -> overlay.hide());
                 }
             }
+        });
+
+        // Téléchargements (export des données, Loi 25) : le WebView les ignore par défaut.
+        // DownloadManager enregistre dans Téléchargements et affiche sa notification ;
+        // on lui passe les cookies de session car la route est authentifiée.
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
+            if (url.startsWith("blob:") || url.startsWith("data:")) return;
+            try {
+                DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+                String cookies = CookieManager.getInstance().getCookie(url);
+                if (cookies != null) req.addRequestHeader("Cookie", cookies);
+                req.addRequestHeader("User-Agent", userAgent);
+                req.setMimeType(mimeType);
+                req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                req.setDestinationInExternalPublicDir(
+                    Environment.DIRECTORY_DOWNLOADS,
+                    URLUtil.guessFileName(url, contentDisposition, mimeType));
+                ((DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(req);
+            } catch (Exception ignored) {}
         });
 
         // Lancement à froid sans réseau : on montre l'écran tout de suite, sans attendre l'échec.

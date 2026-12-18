@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -12,8 +13,20 @@ import {
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 
+// Presence model — one rule, applied everywhere (<OnlineDot>, chat header…):
+//   "online" = currently connected to the realtime presence channel AND the
+//   app is in the foreground.
+// Realtime presence is ephemeral: the server drops a key when its socket dies,
+// so a killed PWA / crashed phone cannot stay "online" forever.
+// Fallback (channel not synced yet, or down): profiles.last_seen_at, a
+// heartbeat timestamp that EXPIRES by itself (FRESH_MS). We deliberately do
+// NOT read profiles.is_online anymore: it is a sticky flag that is only reset
+// on a clean pagehide/sign-out, which mobile almost never delivers.
 const HEARTBEAT_MS = 30000;
+const SEEN_WRITE_MS = 60000;
 const POLL_MS = 60000;
+const FRESH_MS = 150000; // > SEEN_WRITE_MS + POLL_MS slack
+const HIDDEN_GRACE_MS = 20000; // tab switch ≠ offline; backgrounded for real = offline
 const CHANNEL_NAME = "online-users";
 
 const PresenceContext = createContext<Set<string>>(new Set());
@@ -30,12 +43,17 @@ export function useGoOffline() {
 }
 
 export function PresenceProvider({ children }: { children: ReactNode }) {
-  const [onlineIds, setOnlineIds] = useState<Set<string>>(new Set());
+  // null = realtime channel not synced → fall back to recentIds.
+  const [presenceIds, setPresenceIds] = useState<Set<string> | null>(null);
+  const [recentIds, setRecentIds] = useState<Set<string>>(new Set());
+  const onlineIds = useMemo(() => presenceIds ?? recentIds, [presenceIds, recentIds]);
   const channelRef = useRef<RealtimeChannel | null>(null);
   const userIdRef = useRef<string | null>(null);
   const startedRef = useRef(false);
   const heartbeatRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const retryTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hiddenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const seenTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const supabaseRef = useRef(createClient());
 
   const goOffline = useCallback(async () => {
@@ -67,14 +85,24 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
       clearInterval(heartbeatRef.current);
       heartbeatRef.current = null;
     }
+    if (seenTimerRef.current) {
+      clearInterval(seenTimerRef.current);
+      seenTimerRef.current = null;
+    }
+    if (hiddenTimerRef.current) {
+      clearTimeout(hiddenTimerRef.current);
+      hiddenTimerRef.current = null;
+    }
+    setPresenceIds(null);
     if (channel) {
       await channel.untrack();
       supabase.removeChannel(channel);
     }
     if (userId) {
+      // Last heartbeat, so the fallback expires FRESH_MS from now at most.
       await supabase
         .from("profiles")
-        .update({ is_online: false })
+        .update({ last_seen_at: new Date().toISOString() })
         .eq("id", userId);
     }
   }, []);
@@ -84,22 +112,29 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     let pollTimer: ReturnType<typeof setInterval> | null = null;
 
-    // Ground-truth reconciliation: profiles.is_online is written reliably
-    // by goOnline/goOffline regardless of whether the realtime presence
-    // broadcast itself gets through. Polling it self-heals stale online
-    // dots (e.g. an account stuck "online" after leaving) within POLL_MS
-    // even if a presence "leave" event never arrives on some client.
-    async function pollOnlineIds() {
+    // Fallback source only (used while the realtime channel isn't synced):
+    // anyone whose heartbeat is fresh. Stale rows age out on their own.
+    async function pollRecentIds() {
       // Skip while signed out — PresenceProvider stays mounted across
       // navigation to /login, so this interval would otherwise keep firing
       // with a dead session.
       if (!userIdRef.current) return;
+      const since = new Date(Date.now() - FRESH_MS).toISOString();
       const { data, error } = await supabase
         .from("profiles")
         .select("id")
-        .eq("is_online", true);
+        .gte("last_seen_at", since);
       if (cancelled || error) return;
-      setOnlineIds(new Set((data ?? []).map((row) => row.id)));
+      setRecentIds(new Set((data ?? []).map((row) => row.id)));
+    }
+
+    async function touchLastSeen() {
+      const userId = userIdRef.current;
+      if (!userId || document.visibilityState !== "visible") return;
+      await supabase
+        .from("profiles")
+        .update({ last_seen_at: new Date().toISOString() })
+        .eq("id", userId);
     }
 
     async function goOnline(userId: string) {
@@ -116,7 +151,7 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
         // Ignore events from a channel we've already abandoned (superseded
         // by a newer one, or intentionally closed via goOffline).
         if (channelRef.current !== channel) return;
-        setOnlineIds(new Set(Object.keys(channel.presenceState())));
+        setPresenceIds(new Set(Object.keys(channel.presenceState())));
       });
 
       channel.subscribe(async (status) => {
@@ -124,10 +159,8 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
 
         if (status === "SUBSCRIBED") {
           await channel.track({ online_at: new Date().toISOString() });
-          await supabase
-            .from("profiles")
-            .update({ is_online: true })
-            .eq("id", userId);
+          touchLastSeen();
+          pollRecentIds();
           return;
         }
 
@@ -139,9 +172,14 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
         if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
           channelRef.current = null;
           startedRef.current = false;
+          setPresenceIds(null);
           if (heartbeatRef.current) {
             clearInterval(heartbeatRef.current);
             heartbeatRef.current = null;
+          }
+          if (seenTimerRef.current) {
+            clearInterval(seenTimerRef.current);
+            seenTimerRef.current = null;
           }
           retryTimeoutRef.current = setTimeout(() => {
             retryTimeoutRef.current = null;
@@ -151,16 +189,18 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
       });
 
       heartbeatRef.current = setInterval(() => {
+        if (document.visibilityState !== "visible") return;
         channel.track({ online_at: new Date().toISOString() });
       }, HEARTBEAT_MS);
+      seenTimerRef.current = setInterval(touchLastSeen, SEEN_WRITE_MS);
     }
 
     supabase.auth.getUser().then(({ data }) => {
       if (!cancelled && data.user) goOnline(data.user.id);
     });
 
-    pollOnlineIds();
-    pollTimer = setInterval(pollOnlineIds, POLL_MS);
+    pollRecentIds();
+    pollTimer = setInterval(pollRecentIds, POLL_MS);
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_IN" && session?.user) {
@@ -176,13 +216,27 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
     }
     window.addEventListener("pagehide", handlePageHide);
 
-    // Background tabs get their timers/sockets throttled by the browser;
-    // when the tab comes back, make sure the presence channel is still
-    // actually joined instead of silently stale.
+    // Foreground = online. Backgrounded for more than HIDDEN_GRACE_MS (phone
+    // locked, PWA switched away, tab left) = untrack, so the dot goes grey
+    // instead of waiting for the OS to eventually kill the socket.
+    // Back in the foreground: re-track, or rejoin if the channel died.
     function handleVisibilityChange() {
-      if (document.visibilityState !== "visible") return;
       const userId = userIdRef.current;
       if (!userId) return;
+      if (document.visibilityState !== "visible") {
+        if (hiddenTimerRef.current) clearTimeout(hiddenTimerRef.current);
+        hiddenTimerRef.current = setTimeout(() => {
+          hiddenTimerRef.current = null;
+          channelRef.current?.untrack();
+        }, HIDDEN_GRACE_MS);
+        return;
+      }
+      if (hiddenTimerRef.current) {
+        clearTimeout(hiddenTimerRef.current);
+        hiddenTimerRef.current = null;
+      }
+      pollRecentIds();
+      touchLastSeen();
       if (channelRef.current?.state === "joined") {
         channelRef.current.track({ online_at: new Date().toISOString() });
         return;

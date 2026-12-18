@@ -40,7 +40,7 @@ export function Modal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.18 }}
-      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/40 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] ${
+      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain bg-black/40 p-4 pb-[max(1rem,env(safe-area-inset-bottom),calc(var(--native-bottom,0px)+1rem))] pt-[max(1rem,env(safe-area-inset-top),calc(var(--native-top,0px)+0.5rem))] ${
         align === "top" ? "items-start pt-3 sm:pt-6" : "items-start"
       }`}
       onClick={onClose}

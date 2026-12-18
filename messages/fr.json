@@ -326,6 +326,9 @@
     "remove": "Retirer",
     "addFriend": "Ajouter",
     "friendsBadge": "Ami",
+    "confirmRemoveTitle": "Retirer cet ami ?",
+    "confirmRemoveBody": "{name} ne fera plus partie de ta liste d'amis. Tu pourras toujours le ré-ajouter plus tard.",
+    "confirmRemoveAction": "Oui, retirer",
     "interestedEventsTitle": "Événements qui l'intéressent"
   },
   "Groups": {

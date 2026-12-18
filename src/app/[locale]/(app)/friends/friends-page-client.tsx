@@ -24,6 +24,7 @@ import type { Interest } from "@/lib/profile/types";
 import { localizedInterestLabel } from "@/lib/interests/label";
 import { PersonCard } from "@/components/social/person-card";
 import { ReportButton } from "@/components/social/report-button";
+import { RemoveFriendButton } from "@/components/social/remove-friend-button";
 import { BlockButton } from "@/components/social/block-button";
 
 type Tab = "friends" | "blocked";
@@ -57,7 +58,6 @@ export function FriendsPageClient({
   );
   const [nameFilter, setNameFilter] = useState("");
   const [loading, setLoading] = useState(true);
-  const [busyId, setBusyId] = useState<string | null>(null);
   const [messagingId, setMessagingId] = useState<string | null>(null);
   const [unblockingId, setUnblockingId] = useState<string | null>(null);
 
@@ -115,14 +115,9 @@ export function FriendsPageClient({
   }
 
   async function handleRemove(friendshipId: string) {
-    setBusyId(friendshipId);
-    try {
-      const supabase = createClient();
-      await removeFriend(supabase, friendshipId);
-      await load();
-    } finally {
-      setBusyId(null);
-    }
+    const supabase = createClient();
+    await removeFriend(supabase, friendshipId);
+    await load();
   }
 
   function handleBlocked(profile: ProfileSummary) {
@@ -236,14 +231,12 @@ export function FriendsPageClient({
                               compact
                             />
                           </div>
-                          <button
-                            disabled={busyId === friendshipId}
-                            onClick={() => handleRemove(friendshipId)}
-                            title={t("remove")}
-                            className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-sm text-muted disabled:opacity-60"
-                          >
-                            🗑️
-                          </button>
+                          <RemoveFriendButton
+                            name={friend.full_name ?? ""}
+                            avatarUrl={friend.avatar_url}
+                            onConfirm={() => handleRemove(friendshipId)}
+                            size="md"
+                          />
                         </div>
                       </div>
                     }

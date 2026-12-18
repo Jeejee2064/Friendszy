@@ -326,6 +326,9 @@
     "remove": "Remove",
     "addFriend": "Add",
     "friendsBadge": "Friend",
+    "confirmRemoveTitle": "Remove this friend?",
+    "confirmRemoveBody": "{name} will no longer be in your friends list. You can always add them back later.",
+    "confirmRemoveAction": "Yes, remove",
     "interestedEventsTitle": "Events they're interested in"
   },
   "Groups": {

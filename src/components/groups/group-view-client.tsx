@@ -1,5 +1,6 @@
 "use client";
 
+import { LinkifiedText } from "@/components/ui/linkified-text";
 import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BackButton } from "@/components/ui/back-button";
@@ -111,22 +112,34 @@ export function GroupViewClient({
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold text-text">{group.name}</p>
           {group.description && descriptionMayTruncate ? (
-            <button
-              type="button"
-              onClick={() => setDescriptionExpanded((prev) => !prev)}
-              className="flex w-full items-start gap-1 text-left text-sm text-muted"
-            >
-              <span className={descriptionExpanded ? "" : "truncate"}>{group.description}</span>
-              <span
-                className={`mt-0.5 shrink-0 text-xs transition-transform ${
-                  descriptionExpanded ? "rotate-180" : ""
-                }`}
+            descriptionExpanded ? (
+              <div className="flex flex-col items-start gap-1">
+                <LinkifiedText
+                  text={group.description}
+                  className="whitespace-pre-wrap text-sm text-muted"
+                />
+                <button
+                  type="button"
+                  onClick={() => setDescriptionExpanded(false)}
+                  className="text-xs text-muted"
+                  aria-expanded
+                >
+                  <span className="inline-block rotate-180">⌄</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setDescriptionExpanded(true)}
+                aria-expanded={false}
+                className="flex w-full items-start gap-1 text-left text-sm text-muted"
               >
-                ⌄
-              </span>
-            </button>
+                <span className="truncate">{group.description}</span>
+                <span className="mt-0.5 shrink-0 text-xs">⌄</span>
+              </button>
+            )
           ) : (
-            group.description && <p className="truncate text-sm text-muted">{group.description}</p>
+            group.description && <LinkifiedText text={group.description} className="text-sm text-muted" />
           )}
           <div className="mt-1 flex flex-wrap items-center gap-2">
             {interest && (

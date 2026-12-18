@@ -12,6 +12,7 @@ import { IosInstallSteps } from "@/components/pwa/ios-install-steps";
 import { useGoOffline } from "@/lib/presence/presence-context";
 import { createClient } from "@/lib/supabase/client";
 import { NotificationPreferencesCard } from "@/components/settings/notification-preferences-card";
+import { isNativeApp } from "@/lib/native/is-native-app";
 import { getPushPermission, isPushSupported, subscribeToPush } from "@/lib/push/subscribe";
 
 /**
@@ -34,7 +35,11 @@ export function SettingsSections({ locale }: { locale: string }) {
   // `beforeinstallprompt` there too) — only "other" (unrecognized mobile
   // browsers, e.g. in-app browsers) is excluded, since installability
   // there isn't reliable.
-  const canInstall = platform !== "other";
+  // Dans l'app native (Capacitor), « installer l'app » et le mode d'emploi des
+  // notifications PWA n'ont pas de sens : on masque ces deux cartes.
+  const [native, setNative] = useState(false);
+  useEffect(() => setNative(isNativeApp()), []);
+  const canInstall = platform !== "other" && !native;
   const [iosInstructionsOpen, setIosInstructionsOpen] = useState(false);
   const [pushSupported, setPushSupported] = useState(false);
   const [pushPermission, setPushPermission] = useState<NotificationPermission | null>(null);
@@ -53,13 +58,34 @@ export function SettingsSections({ locale }: { locale: string }) {
     setExporting(true);
     setExportError(false);
     try {
+      if (isNativeApp()) {
+        // Le WebView Android ne gère ni les téléchargements blob: ni navigator.share.
+        // La route répond en « Content-Disposition: attachment » : naviguer dessus
+        // déclenche le DownloadListener natif (MainActivity), qui enregistre le
+        // fichier dans Téléchargements (cookies de session inclus). La page reste.
+        window.location.assign("/api/account/export");
+        return;
+      }
       const response = await fetch("/api/account/export");
       if (!response.ok) throw new Error("export failed");
       const blob = await response.blob();
+      const filename = `friendszy-donnees-${new Date().toISOString().slice(0, 10)}.json`;
+      // WKWebView (app iOS) ignore les téléchargements blob: → feuille de partage native
+      // (« Enregistrer dans Fichiers », AirDrop, etc.) quand le partage de fichiers est dispo.
+      const file = new File([blob], filename, { type: "application/json" });
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        } catch (err) {
+          if (err instanceof DOMException && err.name === "AbortError") return;
+          // sinon : on retombe sur le téléchargement classique ci-dessous
+        }
+      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `friendszy-donnees-${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
