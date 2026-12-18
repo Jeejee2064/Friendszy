@@ -7,7 +7,7 @@
 // (classe html.native-app, voir globals.css).
 
 import { useTranslations } from "next-intl";
-import { Users, ShieldUser, Mail, FileText, Lock } from "lucide-react";
+import { Users, ShieldUser, Mail, FileText, Lock, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LocaleToggle } from "@/components/layout/locale-toggle";
 
@@ -40,6 +40,9 @@ export function NativeProfileLinks({ isAdmin }: { isAdmin: boolean }) {
       </Link>
       <Link href="/privacy" className={linkClass}>
         <Lock className={iconClass} aria-hidden /> {tApp("privacy")}
+      </Link>
+      <Link href="/child-safety" className={linkClass}>
+        <ShieldCheck className={iconClass} aria-hidden /> {tApp("childSafety")}
       </Link>
     </div>
   );

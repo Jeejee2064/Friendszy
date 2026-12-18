@@ -1312,6 +1312,41 @@
     "helpTitle": "Ayuda e información",
     "contactSupport": "Contactar con soporte",
     "terms": "Condiciones de uso y normas de la comunidad",
-    "privacy": "Política de privacidad"
+    "privacy": "Política de privacidad",
+    "childSafety": "Normas de seguridad infantil"
+  },
+  "ChildSafety": {
+    "pageTitle": "Normas de seguridad infantil",
+    "metaDescription": "Friendszy tiene tolerancia cero frente a la explotación y el abuso sexual de menores. Solo para adultos, con denuncia, bloqueo, moderación y colaboración con las autoridades.",
+    "backLink": "Volver a Friendszy",
+    "lastUpdated": "Última actualización: {date}",
+    "lastUpdatedDate": "18 de diciembre de 2026",
+    "intro": "Friendszy es una aplicación para hacer amigos con intereses en común. La seguridad de los niños no es negociable: estas son nuestras normas contra la explotación y el abuso sexual de menores (CSAE) y el material de abuso sexual infantil (CSAM).",
+    "s1Title": "Tolerancia cero",
+    "s1Body": "Prohibimos cualquier contenido o conducta que explote o ponga en peligro a menores, incluyendo:",
+    "s1Items": [
+      "material de abuso sexual infantil (CSAM), su publicación, difusión o solicitud;",
+      "la solicitud sexual a un menor y el grooming;",
+      "cualquier contenido que sexualice a menores, de cualquier forma."
+    ],
+    "s1After": "Una cuenta que infrinja estas reglas se suspende o se bloquea sin aviso previo.",
+    "s2Title": "Una aplicación solo para adultos",
+    "s2Body": "Friendszy es para personas de 18 años o más. Al registrarse, la persona debe indicar su edad y el registro se rechaza si es menor de 18 años. Nuestras condiciones de uso prohíben el uso de la aplicación a menores de 18 años, y toda cuenta que sepamos que pertenece a un menor se elimina.",
+    "s3Title": "Cómo denunciar",
+    "s3Body": "En la aplicación puedes:",
+    "s3Items": [
+      "denunciar un perfil, un mensaje privado, un evento, un mensaje de evento o una actividad de un socio con el botón «Denunciar» (motivos: acoso o intimidación, contenido inapropiado, perfil falso, spam, otro — con un campo para dar detalles);",
+      "bloquear a una persona: dejarán de poder verse y escribirse, y puedes desbloquearla más tarde desde tu perfil;",
+      "eliminar tu cuenta en cualquier momento desde los ajustes."
+    ],
+    "s3After": "También puedes escribirnos directamente a <email></email> para denunciar un contenido o una situación preocupante.",
+    "s4Title": "Moderación",
+    "s4Body": "Nuestro equipo de moderación revisa las denuncias desde un panel reservado a los administradores. Podemos retirar un mensaje o una actividad denunciados y suspender o bloquear una cuenta. Los mensajes no se pueden modificar una vez enviados, y la retirada es «blanda»: el contenido se conserva de forma segura como prueba y a disposición de las autoridades.",
+    "s5Title": "Denuncia a las autoridades",
+    "s5Body": "Cuando tenemos conocimiento de material de abuso sexual infantil o de un riesgo para un menor, colaboramos con las fuerzas del orden y lo comunicamos al Centro Canadiense de Protección de la Infancia a través de <cybertip></cybertip> y a la policía, conforme a las leyes canadienses y de Quebec aplicables.",
+    "s5Help": "Si un niño está en peligro inmediato, llama al 911 (o al número de emergencias de tu país).",
+    "s6Title": "Contacto",
+    "s6Body": "Para cualquier pregunta o inquietud sobre seguridad infantil: <email></email>. Procuramos responder en un plazo de 48 horas hábiles.",
+    "settingsLink": "Normas de seguridad infantil"
   }
 }

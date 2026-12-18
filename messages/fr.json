@@ -1312,6 +1312,41 @@
     "helpTitle": "Aide et informations",
     "contactSupport": "Contacter le soutien",
     "terms": "Conditions d'utilisation et règles de la communauté",
-    "privacy": "Politique de confidentialité"
+    "privacy": "Politique de confidentialité",
+    "childSafety": "Normes de sécurité des enfants"
+  },
+  "ChildSafety": {
+    "pageTitle": "Normes de sécurité des enfants",
+    "metaDescription": "Friendszy applique une tolérance zéro envers l'exploitation et les abus sexuels sur mineurs. Réservée aux adultes, avec signalement, blocage, modération et collaboration avec les autorités.",
+    "backLink": "Retour à Friendszy",
+    "lastUpdated": "Dernière mise à jour : {date}",
+    "lastUpdatedDate": "18 décembre 2026",
+    "intro": "Friendszy est une application pour se faire des amis autour de centres d'intérêt communs. La sécurité des enfants est non négociable : voici nos normes contre l'exploitation et les abus sexuels sur mineurs (CSAE) et le matériel d'abus sexuel d'enfants (CSAM).",
+    "s1Title": "Tolérance zéro",
+    "s1Body": "Nous interdisons tout contenu ou comportement qui exploite ou met en danger des mineurs, notamment :",
+    "s1Items": [
+      "le matériel d'abus sexuel d'enfants (CSAM), sa publication, son partage ou sa demande ;",
+      "la sollicitation sexuelle d'un mineur et le leurre (grooming) ;",
+      "tout contenu sexualisant des mineurs, sous quelque forme que ce soit."
+    ],
+    "s1After": "Un compte qui enfreint ces règles est suspendu ou banni, sans avertissement préalable.",
+    "s2Title": "Une application réservée aux adultes",
+    "s2Body": "Friendszy est réservée aux personnes de 18 ans et plus. À l'inscription, la personne doit indiquer son âge et l'inscription est refusée si elle est inférieure à 18 ans. Nos conditions d'utilisation interdisent l'usage de l'application aux moins de 18 ans, et tout compte dont nous apprenons qu'il appartient à une personne mineure est supprimé.",
+    "s3Title": "Comment signaler",
+    "s3Body": "Dans l'application, tu peux :",
+    "s3Items": [
+      "signaler un profil, un message privé, un événement, un message d'événement ou une activité d'un partenaire avec le bouton « Signaler » (motifs au choix : harcèlement ou intimidation, contenu inapproprié, faux profil, spam, autre — avec un champ pour préciser) ;",
+      "bloquer une personne : vous ne pouvez alors plus vous voir ni vous écrire, et tu peux la débloquer plus tard depuis ton profil ;",
+      "supprimer ton compte en tout temps depuis les paramètres."
+    ],
+    "s3After": "Tu peux aussi nous écrire directement à <email></email> pour signaler un contenu ou une situation préoccupante.",
+    "s4Title": "Modération",
+    "s4Body": "Les signalements sont examinés par notre équipe de modération depuis un tableau de bord réservé aux administrateurs. Nous pouvons retirer un message ou une activité signalés, suspendre ou bannir un compte. Les messages ne peuvent pas être modifiés après leur envoi, et un retrait est un retrait « doux » : le contenu est conservé de façon sécurisée comme preuve, à la disposition des autorités.",
+    "s5Title": "Signalement aux autorités",
+    "s5Body": "Lorsque nous prenons connaissance de matériel d'abus sexuel d'enfants ou d'un risque pour un enfant, nous collaborons avec les forces de l'ordre et signalons la situation au Centre canadien de protection de l'enfance par l'entremise de <cybertip></cybertip> et aux services de police, conformément aux lois canadiennes et québécoises applicables.",
+    "s5Help": "Si un enfant est en danger immédiat, contacte le 911 (ou le service d'urgence de ton pays).",
+    "s6Title": "Nous joindre",
+    "s6Body": "Pour toute question ou préoccupation de sécurité des enfants : <email></email>. Nous visons à répondre dans un délai de 48 heures ouvrables.",
+    "settingsLink": "Normes de sécurité des enfants"
   }
 }

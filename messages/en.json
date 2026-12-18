@@ -1312,6 +1312,41 @@
     "helpTitle": "Help and information",
     "contactSupport": "Contact support",
     "terms": "Terms of use and community rules",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "childSafety": "Child safety standards"
+  },
+  "ChildSafety": {
+    "pageTitle": "Child Safety Standards",
+    "metaDescription": "Friendszy has zero tolerance for child sexual abuse and exploitation. Adults only, with reporting, blocking, moderation and cooperation with law enforcement.",
+    "backLink": "Back to Friendszy",
+    "lastUpdated": "Last updated: {date}",
+    "lastUpdatedDate": "December 18, 2026",
+    "intro": "Friendszy is an app for making friends around shared interests. Child safety is non-negotiable: these are our standards against child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM).",
+    "s1Title": "Zero tolerance",
+    "s1Body": "We prohibit any content or behaviour that exploits or endangers minors, including:",
+    "s1Items": [
+      "child sexual abuse material (CSAM), including posting, sharing or requesting it;",
+      "sexual solicitation of a minor and grooming;",
+      "any content that sexualizes minors, in any form."
+    ],
+    "s1After": "An account that breaks these rules is suspended or banned without prior warning.",
+    "s2Title": "An app for adults only",
+    "s2Body": "Friendszy is for people aged 18 and over. At sign-up, people must enter their age and registration is refused if it is under 18. Our terms of use prohibit anyone under 18 from using the app, and any account we learn belongs to a minor is deleted.",
+    "s3Title": "How to report",
+    "s3Body": "In the app, you can:",
+    "s3Items": [
+      "report a profile, a private message, an event, an event message or a partner activity with the “Report” button (choose a reason: harassment or bullying, inappropriate content, fake profile, spam, other — with a field to add details);",
+      "block a person: you can then no longer see or message each other, and you can unblock them later from your profile;",
+      "delete your account at any time from the settings."
+    ],
+    "s3After": "You can also write to us directly at <email></email> to report content or a concerning situation.",
+    "s4Title": "Moderation",
+    "s4Body": "Reports are reviewed by our moderation team from a dashboard reserved for administrators. We can remove a reported message or activity and suspend or ban an account. Messages cannot be edited after they are sent, and a removal is a “soft” removal: the content is securely retained as evidence and kept available to authorities.",
+    "s5Title": "Reporting to authorities",
+    "s5Body": "When we become aware of child sexual abuse material or a risk to a child, we cooperate with law enforcement and report to the Canadian Centre for Child Protection through <cybertip></cybertip> and to the police, in accordance with applicable Canadian and Québec law.",
+    "s5Help": "If a child is in immediate danger, call 911 (or the emergency number in your country).",
+    "s6Title": "Contact us",
+    "s6Body": "For any child-safety question or concern: <email></email>. We aim to reply within 48 business hours.",
+    "settingsLink": "Child safety standards"
   }
 }

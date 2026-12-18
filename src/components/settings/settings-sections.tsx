@@ -27,6 +27,7 @@ export function SettingsSections({ locale }: { locale: string }) {
   const t = useTranslations("Settings");
   const tPrivacy = useTranslations("Privacy");
   const tTerms = useTranslations("Terms");
+  const tChildSafety = useTranslations("ChildSafety");
   const tCookies = useTranslations("CookieConsent");
   const goOffline = useGoOffline();
   const localeForPush = useLocale();
@@ -252,6 +253,12 @@ export function SettingsSections({ locale }: { locale: string }) {
             className="inline-block rounded-full border border-border px-4 py-2.5 text-sm font-bold text-text hover:border-teal2 hover:text-teal-ink"
           >
             {tPrivacy("settingsCardLink")}
+          </Link>
+          <Link
+            href="/child-safety"
+            className="ml-2 inline-block rounded-full border border-border px-4 py-2.5 text-sm font-bold text-text hover:border-teal2 hover:text-teal-ink"
+          >
+            {tChildSafety("settingsLink")}
           </Link>
         </div>
 
