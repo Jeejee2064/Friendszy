@@ -995,26 +995,6 @@
       "duplicateNameError": "This city already exists.",
       "cancel": "Cancel"
     },
-    "betaFeedback": {
-      "title": "Beta feedback",
-      "filterStatusLabel": "Status",
-      "filterCategoryLabel": "Category",
-      "allStatuses": "All",
-      "allCategories": "All",
-      "statusNew": "New",
-      "statusRead": "Read",
-      "statusResolved": "Resolved",
-      "categoryBug": "Bug",
-      "categoryIdea": "Idea",
-      "categoryOther": "Other",
-      "authorLabel": "Author",
-      "pageLabel": "Page",
-      "dateLabel": "Date",
-      "noFeedback": "No feedback yet.",
-      "markRead": "Mark read",
-      "markResolved": "Mark resolved",
-      "viewScreenshot": "View screenshot"
-    },
     "nav": {
       "dashboard": "Dashboard",
       "analytics": "Analytics",
@@ -1023,7 +1003,6 @@
       "partners": "Partners",
       "interestSuggestions": "Interests",
       "cities": "Cities",
-      "betaFeedback": "Beta feedback",
       "logs": "Logs"
     },
     "logs": {
@@ -1139,25 +1118,6 @@
     "settingsCardTitle": "Cookies",
     "settingsCardBody": "Change your choice about audience-measurement cookies at any time.",
     "settingsCardButton": "Change my choice"
-  },
-  "BetaFeedback": {
-    "buttonAriaLabel": "Send beta feedback",
-    "modalTitle": "Send feedback",
-    "categoryLabel": "Type of feedback",
-    "categoryBug": "Bug",
-    "categoryIdea": "Idea",
-    "categoryOther": "Other",
-    "messageLabel": "Your message",
-    "messagePlaceholder": "Describe what you saw or what you'd suggest…",
-    "screenshotLabel": "Screenshot (optional)",
-    "screenshotAdd": "Add",
-    "screenshotError": "Upload failed. Try again.",
-    "screenshotRemove": "Remove screenshot",
-    "submit": "Send",
-    "submitting": "Sending…",
-    "cancel": "Cancel",
-    "successMessage": "Thanks for your feedback!",
-    "errorMessage": "Sending failed. Try again."
   },
   "Common": {
     "deletedUser": "Deleted user",

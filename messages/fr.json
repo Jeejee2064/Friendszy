@@ -995,26 +995,6 @@
       "duplicateNameError": "Cette ville existe déjà.",
       "cancel": "Annuler"
     },
-    "betaFeedback": {
-      "title": "Feedback bêta",
-      "filterStatusLabel": "Statut",
-      "filterCategoryLabel": "Catégorie",
-      "allStatuses": "Tous",
-      "allCategories": "Toutes",
-      "statusNew": "Nouveau",
-      "statusRead": "Lu",
-      "statusResolved": "Traité",
-      "categoryBug": "Bug",
-      "categoryIdea": "Idée",
-      "categoryOther": "Autre",
-      "authorLabel": "Auteur",
-      "pageLabel": "Page",
-      "dateLabel": "Date",
-      "noFeedback": "Aucun feedback pour l'instant.",
-      "markRead": "Marquer lu",
-      "markResolved": "Marquer traité",
-      "viewScreenshot": "Voir la capture"
-    },
     "nav": {
       "dashboard": "Dashboard",
       "analytics": "Analytics",
@@ -1023,7 +1003,6 @@
       "partners": "Partenaires",
       "interestSuggestions": "Intérêts",
       "cities": "Villes",
-      "betaFeedback": "Feedback bêta",
       "logs": "Journal"
     },
     "logs": {
@@ -1139,25 +1118,6 @@
     "settingsCardTitle": "Témoins (cookies)",
     "settingsCardBody": "Change ton choix concernant les témoins de mesure d'audience à tout moment.",
     "settingsCardButton": "Changer mon choix"
-  },
-  "BetaFeedback": {
-    "buttonAriaLabel": "Envoyer un commentaire bêta",
-    "modalTitle": "Envoyer un commentaire",
-    "categoryLabel": "Type de retour",
-    "categoryBug": "Bug",
-    "categoryIdea": "Idée",
-    "categoryOther": "Autre",
-    "messageLabel": "Ton message",
-    "messagePlaceholder": "Décris ce que tu as vu ou ce que tu proposes…",
-    "screenshotLabel": "Capture d'écran (optionnel)",
-    "screenshotAdd": "Ajouter",
-    "screenshotError": "Le téléversement a échoué. Réessaie.",
-    "screenshotRemove": "Retirer la capture",
-    "submit": "Envoyer",
-    "submitting": "Envoi…",
-    "cancel": "Annuler",
-    "successMessage": "Merci pour ton retour !",
-    "errorMessage": "L'envoi a échoué. Réessaie."
   },
   "Common": {
     "deletedUser": "Utilisateur supprimé",

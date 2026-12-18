@@ -9,7 +9,6 @@ import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { NativeDeepLinks } from "@/components/native/native-deep-links";
 import { NativeChrome } from "@/components/native/native-chrome";
 import { CookieConsentBanner } from "@/components/consent/cookie-consent-banner";
-import { BetaFeedbackButton } from "@/components/beta-feedback/beta-feedback-button";
 import { PresenceProvider } from "@/lib/presence/presence-context";
 import { NotificationCenterProvider } from "@/lib/notifications/notification-center";
 import { ActiveConversationProvider } from "@/lib/messages/active-conversation-context";
@@ -128,7 +127,6 @@ export default async function LocaleLayout({
                       <NativeDeepLinks />
                       <NativeChrome />
                       <CookieConsentBanner />
-                      <BetaFeedbackButton />
                       <AnalyticsSessionPing />
                   </NotificationCenterProvider>
                 </ActiveConversationProvider>

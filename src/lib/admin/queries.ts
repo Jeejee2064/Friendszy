@@ -6,13 +6,11 @@ import { getMessagesByIds, type MessageRow } from "@/lib/messages/queries";
 import { listOpenReports, listAllReports, type ReportRow } from "@/lib/reports/queries";
 import { getPartnerListingsByIds, type PartnerListingRow } from "@/lib/partners/queries";
 import { listPendingInterestSuggestions } from "@/lib/interest-suggestions/queries";
-import { listBetaFeedback } from "@/lib/beta-feedback/queries";
 import type { City, Interest, InterestCategory } from "@/lib/profile/types";
 import type {
   ModerationStatus,
   ReportWithTarget,
   InterestSuggestionWithProfile,
-  BetaFeedbackWithProfile,
 } from "./types";
 
 type Client = SupabaseClient<Database>;
@@ -185,21 +183,6 @@ export async function listPendingInterestSuggestionsWithProfiles(
   return suggestions.map((suggestion) => ({
     ...suggestion,
     suggesterProfile: suggesterById.get(suggestion.suggested_by) ?? null,
-  }));
-}
-
-export async function listBetaFeedbackWithProfiles(
-  supabase: Client,
-  filters?: { status?: "new" | "read" | "resolved"; category?: "bug" | "idea" | "other" }
-): Promise<BetaFeedbackWithProfile[]> {
-  const feedback = await listBetaFeedback(supabase, filters);
-  const authorIds = [...new Set(feedback.map((f) => f.user_id))];
-  const authorProfiles = await getProfilesByIds(supabase, authorIds);
-  const authorById = new Map(authorProfiles.map((p) => [p.id, p]));
-
-  return feedback.map((f) => ({
-    ...f,
-    authorProfile: authorById.get(f.user_id) ?? null,
   }));
 }
 
