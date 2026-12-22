@@ -6,7 +6,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://friendszy.
 );
 
 // Pages publiques indexables (chemins sans préfixe de locale).
-export const PUBLIC_PATHS = ["/", "/login", "/privacy", "/terms", "/child-safety"] as const;
+export const PUBLIC_PATHS = ["/", "/login", "/privacy", "/terms", "/child-safety", "/support"] as const;
 
 export function localizedPath(locale: string, path: string) {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;

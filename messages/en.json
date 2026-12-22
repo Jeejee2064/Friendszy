@@ -1295,7 +1295,7 @@
   },
   "DeleteAccount": {
     "pageTitle": "Delete my Friendszy account",
-    "intro": "You can request deletion of your account and data from the Friendszy app (by Friendszy Inc.), or here, without having to sign in.",
+    "intro": "You can request deletion of your account and data from the Friendszy app (by 9570-5620 Québec inc.), or here, without having to sign in.",
     "inAppTitle": "In the app (fastest)",
     "inAppStep1": "Open Friendszy and sign in.",
     "inAppStep2": "Go to Profile, then the Settings tab (gear icon).",
@@ -1307,6 +1307,28 @@
     "whatTitle": "What is deleted",
     "whatBody": "Your profile is anonymized, your friendships and blocks are deleted, and you can no longer sign in to Friendszy with this account. This cannot be undone. For details on the data we keep and for how long, see the <link>privacy policy</link>.",
     "backHome": "Back to Friendszy"
+  },
+  "Support": {
+    "pageTitle": "Support",
+    "metaDescription": "Need help with Friendszy? Contact us by email and find answers to common questions: account, password, reporting, blocking, deletion.",
+    "backLink": "Back to Friendszy",
+    "intro": "A question, a problem or a report? Here is how to reach us and answers to the most common questions.",
+    "contactTitle": "Contact us",
+    "contactBody": "Write to us at <email></email>. We reply as soon as possible. For an urgent report about someone's safety, also use the \"Report\" button in the app.",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      { "q": "I didn't receive the confirmation email.", "a": "Check your spam folder, then try signing in again to request a new one. If nothing arrives, write to us from the address you signed up with." },
+      { "q": "I forgot my password.", "a": "On the sign-in page, tap \"Forgot password\" and follow the link sent by email to choose a new one." },
+      { "q": "How do I report or block someone?", "a": "From the person's profile or conversation, use the \"Report\" or \"Block\" options. Our team reviews every report." },
+      { "q": "How do I delete my account?", "a": "In Profile, then Settings, tap \"Delete my account\". You can also make the request without signing in from the account deletion page." },
+      { "q": "My account is suspended. What should I do?", "a": "Write to us from your account's email address and explain the situation. We will review your request." }
+    ],
+    "linksTitle": "Other useful pages",
+    "privacyLink": "Privacy policy",
+    "termsLink": "Terms of use and community rules",
+    "deleteLink": "Delete my account",
+    "childSafetyLink": "Child safety standards",
+    "settingsLink": "Support"
   },
   "NativeApp": {
     "helpTitle": "Help and information",

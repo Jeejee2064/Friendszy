@@ -1,15 +1,15 @@
 // English translation of the French text supplied by the client
-// (Friendszy inc.). This is a working translation produced for launch —
+// (9570-5620 Québec inc.). This is a working translation produced for launch —
 // it should be reviewed by a lawyer/professional translator before being
 // relied upon as the authoritative English version. Do not reword the
 // legal content without validating with the client.
-export const PRIVACY_POLICY_LAST_UPDATED_EN = "July 21, 2026";
+export const PRIVACY_POLICY_LAST_UPDATED_EN = "December 22, 2026";
 
 export function PrivacyPolicyContentEn() {
   return (
     <>
       <p>
-        This privacy policy describes how Friendszy inc. (&ldquo;Friendszy,&rdquo;
+        This privacy policy describes how 9570-5620 Québec inc. (&ldquo;Friendszy,&rdquo;
         &ldquo;we&rdquo;) collects, uses, discloses, retains, and protects the personal
         information of people who use its friendship platform. It is written in accordance with
         Quebec&rsquo;s Act respecting the protection of personal information in the private
@@ -27,7 +27,7 @@ export function PrivacyPolicyContentEn() {
       </p>
       <p>Party responsible for processing personal information:</p>
       <ul>
-        <li>Friendszy inc.</li>
+        <li>9570-5620 Québec inc.</li>
         <li>4454 Papineau Avenue, Montreal, Quebec H2H 1T8, Canada</li>
         <li>Email: info@friendszy.ca</li>
       </ul>
@@ -40,7 +40,7 @@ export function PrivacyPolicyContentEn() {
         oversees the management of confidentiality incidents. You may reach them at any time:
       </p>
       <ul>
-        <li>Person in charge of the protection of personal information, Friendszy inc.</li>
+        <li>Person in charge of the protection of personal information, 9570-5620 Québec inc.</li>
         <li>4454 Papineau Avenue, Montreal, Quebec H2H 1T8, Canada</li>
         <li>Email: info@friendszy.ca</li>
       </ul>
@@ -53,8 +53,7 @@ export function PrivacyPolicyContentEn() {
       </p>
       <ul>
         <li>
-          <strong>Identification information</strong>: last name, first name, email address, age and,
-          where applicable, phone number.
+          <strong>Identification information</strong>: last name, first name, email address and age.
         </li>
         <li>
           <strong>Profile information</strong>: username, profile picture, city or region,
@@ -236,7 +235,7 @@ export function PrivacyPolicyContentEn() {
       <h2>15. Contact us</h2>
       <p>For any question regarding this policy or the management of your personal information:</p>
       <ul>
-        <li>Friendszy inc., attention: person in charge of the protection of personal information</li>
+        <li>9570-5620 Québec inc., attention: person in charge of the protection of personal information</li>
         <li>4454 Papineau Avenue, Montreal, Quebec H2H 1T8, Canada</li>
         <li>Email: info@friendszy.ca</li>
       </ul>

@@ -1,4 +1,4 @@
-// Texte fourni tel quel par le client (Friendszy inc.) — conditions
+// Texte fourni tel quel par le client (9570-5620 Québec inc.) — conditions
 // d'utilisation, règles de la communauté et conseils de sécurité.
 // Ne pas reformuler le contenu juridique sans validation du client.
 // Seule version rédigée : la version française prévaut sur toute traduction
@@ -13,7 +13,7 @@ export function TermsOfUseContentFr() {
       <h2>1. Acceptation des conditions</h2>
       <p>
         Les présentes conditions d&rsquo;utilisation (les « Conditions ») régissent
-        l&rsquo;utilisation de la plateforme Friendszy, exploitée par Friendszy inc. (« Friendszy »,
+        l&rsquo;utilisation de la plateforme Friendszy, exploitée par 9570-5620 Québec inc. (« Friendszy »,
         « nous »). En créant un compte ou en utilisant la plateforme, vous acceptez d&rsquo;être lié
         par ces Conditions, par les Règles de la communauté et par notre Politique de
         confidentialité. Si vous n&rsquo;acceptez pas ces Conditions, n&rsquo;utilisez pas Friendszy.
@@ -198,7 +198,7 @@ export function TermsOfUseContentFr() {
 
       <h2>16. Nous joindre</h2>
       <ul>
-        <li>Friendszy inc., 4454, avenue Papineau, Montréal (Québec) H2H 1T8</li>
+        <li>9570-5620 Québec inc., 4454, avenue Papineau, Montréal (Québec) H2H 1T8</li>
         <li>Questions générales : info@friendszy.ca</li>
         <li>Signalements et contestations : info@friendszy.ca</li>
         <li>Vie privée : info@friendszy.ca</li>

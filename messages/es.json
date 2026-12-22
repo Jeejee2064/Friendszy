@@ -1295,7 +1295,7 @@
   },
   "DeleteAccount": {
     "pageTitle": "Eliminar mi cuenta de Friendszy",
-    "intro": "Puedes solicitar la eliminación de tu cuenta y tus datos desde la aplicación Friendszy (de Friendszy Inc.), o aquí, sin necesidad de iniciar sesión.",
+    "intro": "Puedes solicitar la eliminación de tu cuenta y tus datos desde la aplicación Friendszy (de 9570-5620 Québec inc.), o aquí, sin necesidad de iniciar sesión.",
     "inAppTitle": "En la aplicación (lo más rápido)",
     "inAppStep1": "Abre Friendszy e inicia sesión.",
     "inAppStep2": "Ve a Perfil y luego a la pestaña Ajustes (icono de engranaje).",
@@ -1307,6 +1307,28 @@
     "whatTitle": "Qué se elimina",
     "whatBody": "Tu perfil se anonimiza, tus amistades y bloqueos se eliminan y ya no puedes iniciar sesión en Friendszy con esta cuenta. No se puede deshacer. Para conocer los datos que conservamos y durante cuánto tiempo, consulta la <link>política de privacidad</link>.",
     "backHome": "Volver a Friendszy"
+  },
+  "Support": {
+    "pageTitle": "Asistencia",
+    "metaDescription": "¿Necesitas ayuda con Friendszy? Escríbenos por correo y consulta las preguntas frecuentes: cuenta, contraseña, denuncias, bloqueos, eliminación.",
+    "backLink": "Volver a Friendszy",
+    "intro": "¿Una pregunta, un problema o una denuncia? Aquí tienes cómo contactarnos y las respuestas a las preguntas más frecuentes.",
+    "contactTitle": "Contáctanos",
+    "contactBody": "Escríbenos a <email></email>. Respondemos lo antes posible. Para una denuncia urgente sobre la seguridad de alguien, usa también el botón «Denunciar» de la aplicación.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      { "q": "No recibí el correo de confirmación.", "a": "Revisa tu carpeta de correo no deseado y vuelve a iniciar sesión para solicitar un nuevo envío. Si no llega nada, escríbenos desde la dirección con la que te registraste." },
+      { "q": "Olvidé mi contraseña.", "a": "En la página de inicio de sesión, toca «Olvidé mi contraseña» y sigue el enlace recibido por correo para elegir una nueva." },
+      { "q": "¿Cómo denuncio o bloqueo a alguien?", "a": "Desde el perfil o la conversación de la persona, usa las opciones «Denunciar» o «Bloquear». Nuestro equipo revisa cada denuncia." },
+      { "q": "¿Cómo elimino mi cuenta?", "a": "En Perfil, luego Ajustes, toca «Eliminar mi cuenta». También puedes hacer la solicitud sin iniciar sesión desde la página de eliminación de cuenta." },
+      { "q": "Mi cuenta está suspendida. ¿Qué hago?", "a": "Escríbenos desde la dirección de correo de tu cuenta explicando la situación. Revisaremos tu solicitud." }
+    ],
+    "linksTitle": "Otras páginas útiles",
+    "privacyLink": "Política de privacidad",
+    "termsLink": "Condiciones de uso y reglas de la comunidad",
+    "deleteLink": "Eliminar mi cuenta",
+    "childSafetyLink": "Normas de seguridad infantil",
+    "settingsLink": "Asistencia"
   },
   "NativeApp": {
     "helpTitle": "Ayuda e información",

@@ -1,13 +1,13 @@
-// Texte fourni tel quel par le client (Friendszy inc.) — politique de
+// Texte fourni tel quel par le client (9570-5620 Québec inc.) — politique de
 // confidentialité conforme à la Loi 25 (Québec) et à la LPRPDE (Canada).
 // Ne pas reformuler le contenu juridique sans validation du client.
-export const PRIVACY_POLICY_LAST_UPDATED_FR = "21 juillet 2026";
+export const PRIVACY_POLICY_LAST_UPDATED_FR = "22 décembre 2026";
 
 export function PrivacyPolicyContentFr() {
   return (
     <>
       <p>
-        La présente politique de confidentialité décrit la manière dont Friendszy inc.
+        La présente politique de confidentialité décrit la manière dont 9570-5620 Québec inc.
         (« Friendszy », « nous ») recueille, utilise, communique, conserve et protège les
         renseignements personnels des personnes qui utilisent sa plateforme de rencontres
         amicales. Elle est rédigée conformément à la Loi sur la protection des renseignements
@@ -27,7 +27,7 @@ export function PrivacyPolicyContentFr() {
       </p>
       <p>Responsable du traitement des renseignements personnels :</p>
       <ul>
-        <li>Friendszy inc.</li>
+        <li>9570-5620 Québec inc.</li>
         <li>4454, avenue Papineau, Montréal (Québec) H2H 1T8, Canada</li>
         <li>Courriel : info@friendszy.ca</li>
       </ul>
@@ -41,7 +41,7 @@ export function PrivacyPolicyContentFr() {
         joindre en tout temps :
       </p>
       <ul>
-        <li>Responsable de la protection des renseignements personnels, Friendszy inc.</li>
+        <li>Responsable de la protection des renseignements personnels, 9570-5620 Québec inc.</li>
         <li>4454, avenue Papineau, Montréal (Québec) H2H 1T8, Canada</li>
         <li>Courriel : info@friendszy.ca</li>
       </ul>
@@ -58,8 +58,8 @@ export function PrivacyPolicyContentFr() {
       </p>
       <ul>
         <li>
-          <strong>Renseignements d&rsquo;identification</strong> : nom, prénom, adresse courriel,
-          âge et, le cas échéant, numéro de téléphone.
+          <strong>Renseignements d&rsquo;identification</strong> : nom, prénom, adresse courriel et
+          âge.
         </li>
         <li>
           <strong>Renseignements de profil</strong> : pseudonyme, photographie de profil, ville
@@ -279,7 +279,7 @@ export function PrivacyPolicyContentFr() {
         renseignements personnels :
       </p>
       <ul>
-        <li>Friendszy inc., à l&rsquo;attention du responsable de la protection des renseignements personnels</li>
+        <li>9570-5620 Québec inc., à l&rsquo;attention du responsable de la protection des renseignements personnels</li>
         <li>4454, avenue Papineau, Montréal (Québec) H2H 1T8, Canada</li>
         <li>Courriel : info@friendszy.ca</li>
       </ul>

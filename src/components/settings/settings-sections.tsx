@@ -28,6 +28,7 @@ export function SettingsSections({ locale }: { locale: string }) {
   const tPrivacy = useTranslations("Privacy");
   const tTerms = useTranslations("Terms");
   const tChildSafety = useTranslations("ChildSafety");
+  const tSupport = useTranslations("Support");
   const tCookies = useTranslations("CookieConsent");
   const goOffline = useGoOffline();
   const localeForPush = useLocale();
@@ -259,6 +260,12 @@ export function SettingsSections({ locale }: { locale: string }) {
             className="ml-2 inline-block rounded-full border border-border px-4 py-2.5 text-sm font-bold text-text hover:border-teal2 hover:text-teal-ink"
           >
             {tChildSafety("settingsLink")}
+          </Link>
+          <Link
+            href="/support"
+            className="ml-2 inline-block rounded-full border border-border px-4 py-2.5 text-sm font-bold text-text hover:border-teal2 hover:text-teal-ink"
+          >
+            {tSupport("settingsLink")}
           </Link>
         </div>
 
