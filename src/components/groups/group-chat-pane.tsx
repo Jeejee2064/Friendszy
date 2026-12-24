@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { ContentFilteredError } from "@/lib/moderation/text-filter";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useFormatter, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
@@ -65,6 +66,7 @@ export function GroupChatPane({
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [content, setContent] = useState("");
   const [sending, setSending] = useState(false);
+  const [filterNotice, setFilterNotice] = useState(false);
   const [typingUserIds, setTypingUserIds] = useState<string[]>([]);
   // Garde-fou explicite, indépendant de tout ce qui se passe côté
   // présence : tant que je suis moi-même en train d'écrire, mon propre
@@ -493,6 +495,7 @@ export function GroupChatPane({
     if (!text || sending) return;
 
     setSending(true);
+    setFilterNotice(false);
     setContent("");
     stopTyping();
     const replyToId = replyingTo?.id ?? null;
@@ -501,8 +504,9 @@ export function GroupChatPane({
       const supabase = createClient();
       const sent = await sendGroupMessage(supabase, groupId, userId, text, replyToId);
       setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
-    } catch {
+    } catch (err) {
       setContent(text);
+      if (err instanceof ContentFilteredError) setFilterNotice(true);
     } finally {
       setSending(false);
     }
@@ -614,6 +618,11 @@ export function GroupChatPane({
         />
       )}
 
+      {filterNotice && (
+        <p role="alert" className="px-4 pt-2 text-sm text-[#e55]">
+          {tCommon("contentFiltered")}
+        </p>
+      )}
       <form onSubmit={handleSend} className="chat-composer flex items-end gap-2 border-t border-border px-4 pt-4">
         <textarea
           ref={messageInputRef}

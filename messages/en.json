@@ -1208,6 +1208,7 @@
     "settingsCardButton": "Change my choice"
   },
   "Common": {
+    "contentFiltered": "This message contains words that aren’t allowed. Please rephrase it to send it.",
     "deletedUser": "Deleted user",
     "you": "You",
     "back": "Back",

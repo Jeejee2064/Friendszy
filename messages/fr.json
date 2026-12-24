@@ -1208,6 +1208,7 @@
     "settingsCardButton": "Changer mon choix"
   },
   "Common": {
+    "contentFiltered": "Ce message contient des mots non autorisés. Reformule-le pour l’envoyer.",
     "deletedUser": "Utilisateur supprimé",
     "you": "Toi",
     "back": "Retour",

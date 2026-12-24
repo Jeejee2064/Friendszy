@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { assertContentAllowed } from "@/lib/moderation/text-filter";
 import type { Database } from "@/types/supabase";
 import type { GroupMessageRow, GroupMessageReactionRow } from "./types";
 
@@ -24,6 +25,7 @@ export async function sendGroupMessage(
   content: string,
   replyToId?: string | null
 ): Promise<GroupMessageRow> {
+  assertContentAllowed(content);
   const { data, error } = await supabase
     .from("group_messages")
     .insert({

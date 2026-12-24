@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { assertContentAllowed } from "@/lib/moderation/text-filter";
 import type { Database } from "@/types/supabase";
 import { getProfilesByIds } from "@/lib/profile/queries";
 import { isBlockedBetween } from "@/lib/blocks/queries";
@@ -248,6 +249,7 @@ export async function sendMessage(
   content: string,
   replyToId?: string | null
 ): Promise<MessageRow> {
+  assertContentAllowed(content);
   const { data, error } = await supabase
     .from("messages")
     .insert({

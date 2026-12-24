@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { assertContentAllowed } from "@/lib/moderation/text-filter";
 import type { Database } from "@/types/supabase";
 import type { EventMessageRow, EventMessageReactionRow } from "./types";
 
@@ -25,6 +26,7 @@ export async function sendEventMessage(
   replyToId?: string | null,
   imageUrls: string[] = []
 ): Promise<EventMessageRow> {
+  assertContentAllowed(content);
   const { data, error } = await supabase
     .from("event_messages")
     .insert({

@@ -1,6 +1,7 @@
 "use client";
 
 import { BackButton } from "@/components/ui/back-button";
+import { ContentFilteredError } from "@/lib/moderation/text-filter";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useFormatter, useNow, useTranslations } from "next-intl";
@@ -638,6 +639,7 @@ function ConversationPane({
   const [matchIndex, setMatchIndex] = useState(0);
   const [content, setContent] = useState("");
   const [sending, setSending] = useState(false);
+  const [filterNotice, setFilterNotice] = useState(false);
   const closingRef = useRef(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const messageRefs = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -1158,6 +1160,7 @@ function ConversationPane({
     if (!text || sending) return;
 
     setSending(true);
+    setFilterNotice(false);
     setContent("");
     stopTyping();
     const replyToId = replyingTo?.id ?? null;
@@ -1166,7 +1169,13 @@ function ConversationPane({
       const supabase = createClient();
       const sent = await sendMessage(supabase, conversationId, userId, text, replyToId);
       setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
-    } catch {
+    } catch (err) {
+      if (err instanceof ContentFilteredError) {
+        setContent(text);
+        setFilterNotice(true);
+        setSending(false);
+        return;
+      }
       const supabase = createClient();
       const blocked = await isBlockedBetween(supabase, userId, otherProfile.id).catch(
         () => false
@@ -1386,6 +1395,11 @@ function ConversationPane({
         />
       )}
 
+      {filterNotice && (
+        <p role="alert" className="px-4 pt-2 text-sm text-[#e55]">
+          {tCommon("contentFiltered")}
+        </p>
+      )}
       <form onSubmit={handleSend} className="chat-composer flex items-end gap-2 border-t border-border px-4 pt-4">
         <textarea
           ref={messageInputRef}
