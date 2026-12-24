@@ -214,23 +214,19 @@ export function FriendsPageClient({
                           💬 {t("message")}
                         </button>
                         <div className="flex items-center justify-end gap-2">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border">
-                            <ReportButton
-                              reporterId={userId}
-                              targetType="profile"
-                              targetId={friend.id}
-                              compact
-                            />
-                          </div>
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border">
-                            <BlockButton
-                              blockerId={userId}
-                              blockedId={friend.id}
-                              blockedName={friend.full_name}
-                              onBlocked={() => handleBlocked(friend)}
-                              compact
-                            />
-                          </div>
+                          <ReportButton
+                            reporterId={userId}
+                            targetType="profile"
+                            targetId={friend.id}
+                            compact
+                          />
+                          <BlockButton
+                            blockerId={userId}
+                            blockedId={friend.id}
+                            blockedName={friend.full_name}
+                            onBlocked={() => handleBlocked(friend)}
+                            compact
+                          />
                           <RemoveFriendButton
                             name={friend.full_name ?? ""}
                             avatarUrl={friend.avatar_url}

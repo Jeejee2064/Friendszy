@@ -283,28 +283,25 @@ export function PublicProfileClient({
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border">
-                  <ReportButton
-                    reporterId={userId}
-                    targetType="profile"
-                    targetId={profile.id}
-                    compact
-                  />
-                </div>
-                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border">
-                  <BlockButton
-                    blockerId={userId}
-                    blockedId={profile.id}
-                    blockedName={displayName}
-                    onBlocked={() => router.push("/friends")}
-                    compact
-                  />
-                </div>
+                <ReportButton
+                  reporterId={userId}
+                  targetType="profile"
+                  targetId={profile.id}
+                  compact
+                />
+                <BlockButton
+                  blockerId={userId}
+                  blockedId={profile.id}
+                  blockedName={displayName}
+                  onBlocked={() => router.push("/friends")}
+                  compact
+                />
                 {added && friendshipId && (
                   <RemoveFriendButton
                     name={displayName}
                     avatarUrl={profile.avatar_url}
                     onConfirm={handleRemoveFriend}
+                    size="md"
                   />
                 )}
               </div>

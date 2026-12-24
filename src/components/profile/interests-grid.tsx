@@ -40,7 +40,7 @@ export function InterestsGrid({
 }) {
   const locale = useLocale();
   const tCategory = useTranslations("InterestCategories");
-  const { categories, compareSlugs, labelFor: categoryLabelFor } = useInterestCategories();
+  const { categories, compareSlugs, labelFor: categoryLabelFor, categoryEmoji } = useInterestCategories();
   const tFields = useTranslations("ProfileFields");
   const [query, setQuery] = useState("");
 
@@ -199,7 +199,7 @@ export function InterestsGrid({
                     className="flex w-full items-center justify-between gap-2 text-left text-xs font-bold uppercase tracking-wide text-muted"
                   >
                     <span>
-                      {items[0]?.emoji ? `${items[0].emoji} ` : ""}
+                      {(categoryEmoji(category) ?? items[0]?.emoji) ? `${categoryEmoji(category) ?? items[0]?.emoji} ` : ""}
                       {categoryLabelFor(category, locale) ?? (tCategory.has(category) ? tCategory(category) : category)}
                     </span>
                     <span

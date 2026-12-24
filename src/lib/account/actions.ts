@@ -41,6 +41,22 @@ export async function deleteMyAccount(
     admin.from("blocks").delete().or(`blocker_id.eq.${userId},blocked_id.eq.${userId}`),
     admin.from("notifications").delete().eq("user_id", userId),
     admin.from("reports").update({ reporter_id: null }).eq("reporter_id", userId),
+    // La suppression de l'utilisateur Auth est « douce » (voir plus bas) : la ligne
+    // profiles survit, donc les ON DELETE CASCADE ne se déclenchent PAS. Tout ce qui
+    // rattache encore la personne à des groupes, événements, conversations ou
+    // fiches doit être retiré ici explicitement.
+    admin.from("group_members").delete().eq("profile_id", userId),
+    admin.from("group_join_requests").delete().eq("profile_id", userId),
+    admin.from("event_registrations").delete().eq("profile_id", userId),
+    admin.from("partner_reviews").delete().eq("author_id", userId),
+    admin.from("message_reactions").delete().eq("user_id", userId),
+    admin.from("group_message_reactions").delete().eq("user_id", userId),
+    admin.from("event_message_reactions").delete().eq("user_id", userId),
+    admin.from("conversation_hides").delete().eq("user_id", userId),
+    admin.from("notification_preferences").delete().eq("user_id", userId),
+    admin.from("chat_presence").delete().eq("user_id", userId),
+    admin.from("conversation_presence").delete().eq("user_id", userId),
+    admin.from("event_interests").delete().eq("profile_id", userId),
   ]);
   if (cleanup.some((r) => r.error)) return { error: "anonymize" };
 

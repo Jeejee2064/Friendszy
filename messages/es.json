@@ -1,7 +1,9 @@
 {
   "MessageMenu": {
     "copy": "Copiar",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "report": "Denunciar mensaje",
+    "block": "Bloquear a este usuario"
   },
   "Metadata": {
     "title": "Friendszy – Haz nuevos amigos cerca de ti",
@@ -50,8 +52,8 @@
     "loadingSession": "Cargando...",
     "showPassword": "Mostrar la contraseña",
     "hidePassword": "Ocultar la contraseña",
-    "privacyConsent": "He leído y acepto la <link>política de privacidad</link>.",
-    "privacyRequired": "Debes aceptar la política de privacidad para crear una cuenta.",
+    "privacyConsent": "He leído y acepto las <terms>condiciones de uso y normas de la comunidad</terms> y la <link>política de privacidad</link>.",
+    "privacyRequired": "Debes aceptar las condiciones de uso y la política de privacidad para crear una cuenta.",
     "resetPassword": {
       "requestTitle": "Contraseña olvidada",
       "email": "Correo electrónico",
@@ -484,6 +486,7 @@
     "modalTitlePartnerListing": "Denunciar esta actividad",
     "modalTitleEvent": "Denunciar este evento",
     "modalTitleEventMessage": "Denunciar este mensaje",
+    "modalTitleGroup": "Denunciar este grupo",
     "reasons": {
       "harassment": "Acoso o intimidación",
       "inappropriate_content": "Contenido inapropiado",
@@ -801,6 +804,11 @@
     "targetTypeMessage": "Mensaje",
     "targetTypePartnerListing": "Ficha de socio",
     "targetTypeUnsupported": "Tipo de denuncia no compatible",
+    "targetType_partner_review": "Reseña de un negocio asociado",
+    "targetType_group": "Grupo",
+    "targetType_group_message": "Mensaje de grupo",
+    "targetType_event": "Evento",
+    "targetType_event_message": "Mensaje de evento",
     "reasonLabel": "Motivo",
     "dateLabel": "Fecha",
     "messageRemovedPlaceholder": "Mensaje retirado",
@@ -1003,7 +1011,22 @@
       "partners": "Socios",
       "interestSuggestions": "Intereses",
       "cities": "Ciudades",
-      "logs": "Registro"
+      "logs": "Registro",
+      "section": {
+        "overview": "Panel",
+        "community": "Comunidad",
+        "content": "Contenido",
+        "catalogue": "Catálogo",
+        "system": "Sistema"
+      },
+      "events": "Eventos",
+      "groups": "Grupos",
+      "reviews": "Reseñas",
+      "categories": "Categorías",
+      "label": "Navegación de administración",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "pendingAria": "{count} pendientes"
     },
     "logs": {
       "title": "Registro de acciones admin",
@@ -1035,7 +1058,29 @@
       "topCitiesChartTitle": "Top 5 ciudades",
       "recentReportsTitle": "Últimas denuncias pendientes",
       "noPendingReports": "No hay denuncias pendientes.",
-      "moderateLink": "Moderar"
+      "moderateLink": "Moderar",
+      "subtitle": "Lo que requiere tu atención y todo lo que puedes gestionar.",
+      "todoTitle": "Por revisar",
+      "todoReports": "Denuncias",
+      "todoPartners": "Fichas de socios",
+      "todoInterests": "Sugerencias de intereses",
+      "todoDone": "Nada pendiente",
+      "manageTitle": "Gestionar",
+      "manageEvents": "Eventos",
+      "manageEventsHint": "{count} próximos",
+      "manageGroups": "Grupos",
+      "manageGroupsHint": "{count} en total",
+      "managePartners": "Socios",
+      "managePartnersHint": "{count} fichas activas",
+      "manageReviews": "Reseñas de socios",
+      "manageReviewsHint": "{count} en total",
+      "manageCategories": "Categorías de intereses",
+      "manageCategoriesHint": "Añadir, renombrar, elegir el emoji",
+      "manageInterests": "Intereses",
+      "manageInterestsHint": "Catálogo y sugerencias",
+      "manageCities": "Ciudades",
+      "manageMembers": "Miembros",
+      "activityTitle": "Actividad"
     },
     "analytics": {
       "title": "Analítica",
@@ -1088,6 +1133,49 @@
       "passwordLabel": "Contraseña",
       "submit": "Acceder",
       "error": "Contraseña incorrecta."
+    },
+    "content": {
+      "search": "Buscar",
+      "count": "{count} resultados",
+      "delete": "Eliminar",
+      "cancel": "Cancelar",
+      "confirmDelete": "Eliminar",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "pageOf": "Página {page} de {total}"
+    },
+    "events": {
+      "title": "Eventos",
+      "description": "Todos los eventos creados por la comunidad. Elimina los que incumplan las normas.",
+      "empty": "No hay eventos.",
+      "deleteTitle": "¿Eliminar «{name}»?",
+      "deleteBody": "El evento, sus inscripciones y su chat se eliminarán definitivamente. Esta acción no se puede deshacer.",
+      "registrations": "{count} inscritos",
+      "registrationsOfCapacity": "{count}/{capacity} inscritos",
+      "past": "pasado"
+    },
+    "groups": {
+      "title": "Grupos",
+      "description": "Todos los grupos de la comunidad. Elimina los que incumplan las normas.",
+      "empty": "No hay grupos.",
+      "deleteTitle": "¿Eliminar «{name}»?",
+      "deleteBody": "El grupo, sus miembros y su chat se eliminarán definitivamente. Esta acción no se puede deshacer.",
+      "members": "{count}/{max} miembros",
+      "created": "creado el {date}"
+    },
+    "reviews": {
+      "title": "Reseñas de socios",
+      "description": "Reseñas publicadas en las fichas de socios. Elimina las inapropiadas.",
+      "empty": "No hay reseñas.",
+      "deleteTitle": "¿Eliminar esta reseña?",
+      "deleteBody": "La reseña se eliminará definitivamente. Esta acción no se puede deshacer.",
+      "unknownListing": "Ficha eliminada",
+      "photoOnly": "(solo fotos)",
+      "photos": "{count} foto(s)"
+    },
+    "categoriesPage": {
+      "title": "Categorías de intereses",
+      "description": "Crea tus propias categorías y elige su emoji y orden. Una categoría solo se puede eliminar si está vacía."
     }
   },
   "Suspended": {
@@ -1317,11 +1405,26 @@
     "contactBody": "Escríbenos a <email></email>. Respondemos lo antes posible. Para una denuncia urgente sobre la seguridad de alguien, usa también el botón «Denunciar» de la aplicación.",
     "faqTitle": "Preguntas frecuentes",
     "faq": [
-      { "q": "No recibí el correo de confirmación.", "a": "Revisa tu carpeta de correo no deseado y vuelve a iniciar sesión para solicitar un nuevo envío. Si no llega nada, escríbenos desde la dirección con la que te registraste." },
-      { "q": "Olvidé mi contraseña.", "a": "En la página de inicio de sesión, toca «Olvidé mi contraseña» y sigue el enlace recibido por correo para elegir una nueva." },
-      { "q": "¿Cómo denuncio o bloqueo a alguien?", "a": "Desde el perfil o la conversación de la persona, usa las opciones «Denunciar» o «Bloquear». Nuestro equipo revisa cada denuncia." },
-      { "q": "¿Cómo elimino mi cuenta?", "a": "En Perfil, luego Ajustes, toca «Eliminar mi cuenta». También puedes hacer la solicitud sin iniciar sesión desde la página de eliminación de cuenta." },
-      { "q": "Mi cuenta está suspendida. ¿Qué hago?", "a": "Escríbenos desde la dirección de correo de tu cuenta explicando la situación. Revisaremos tu solicitud." }
+      {
+        "q": "No recibí el correo de confirmación.",
+        "a": "Revisa tu carpeta de correo no deseado y vuelve a iniciar sesión para solicitar un nuevo envío. Si no llega nada, escríbenos desde la dirección con la que te registraste."
+      },
+      {
+        "q": "Olvidé mi contraseña.",
+        "a": "En la página de inicio de sesión, toca «Olvidé mi contraseña» y sigue el enlace recibido por correo para elegir una nueva."
+      },
+      {
+        "q": "¿Cómo denuncio o bloqueo a alguien?",
+        "a": "Desde el perfil o la conversación de la persona, usa las opciones «Denunciar» o «Bloquear». Nuestro equipo revisa cada denuncia."
+      },
+      {
+        "q": "¿Cómo elimino mi cuenta?",
+        "a": "En Perfil, luego Ajustes, toca «Eliminar mi cuenta». También puedes hacer la solicitud sin iniciar sesión desde la página de eliminación de cuenta."
+      },
+      {
+        "q": "Mi cuenta está suspendida. ¿Qué hago?",
+        "a": "Escríbenos desde la dirección de correo de tu cuenta explicando la situación. Revisaremos tu solicitud."
+      }
     ],
     "linksTitle": "Otras páginas útiles",
     "privacyLink": "Política de privacidad",

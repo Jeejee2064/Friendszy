@@ -24,7 +24,10 @@ const CITY_ZOOM = 11;
 // `avoidTopPx`, toward the top of the map's unobstructed area rather than
 // its vertical middle — leaves nearly all of that area's height free below
 // the pin for its popup, which always opens downward.
-const RECENTER_TOP_BIAS = 60;
+// The popup is ~340px tall, so the pin must sit high enough for it to end above
+// the floating "View list" button (bottom-center), reserved via BOTTOM_RESERVED_PX.
+const RECENTER_TOP_BIAS = 120;
+const BOTTOM_RESERVED_PX = 88;
 
 export type MapPointKind = "event" | "partner" | "person" | "group";
 
@@ -295,7 +298,7 @@ export function MapView({
               // anchor="top" below.
               mapRef.current?.easeTo({
                 center: [point.longitude, point.latitude],
-                padding: { top: avoidTopPx },
+                padding: { top: avoidTopPx, bottom: BOTTOM_RESERVED_PX },
                 offset: [0, -RECENTER_TOP_BIAS],
                 duration: 300,
               });

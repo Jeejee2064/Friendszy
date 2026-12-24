@@ -11,8 +11,7 @@ import {
 import { logAdminAction, createInterest, updateInterest, deleteInterest } from "@/lib/admin/queries";
 import type { InterestSuggestionWithProfile } from "@/lib/admin/types";
 import type { Interest, InterestCategory } from "@/lib/profile/types";
-import { localizedCategoryLabel, invalidateInterestCategories } from "@/lib/interests/categories";
-import { AdminCategoriesSection } from "./admin-categories-section";
+import { localizedCategoryLabel } from "@/lib/interests/categories";
 import { localizedInterestLabel } from "@/lib/interests/label";
 import { normalizeForSearch } from "@/lib/text";
 import { Modal } from "@/components/ui/modal";
@@ -97,7 +96,7 @@ export function AdminInterestSuggestionsClient({
   const [approving, setApproving] = useState(false);
 
   // Interest catalogue (list + manual add/edit/delete) ---------------------
-  const [categories, setCategories] = useState<InterestCategory[]>(initialCategories);
+  const categories = initialCategories;
   const defaultCategory = categories[0]?.slug ?? "autre";
 
   // Table label first, then the legacy InterestCategories message, then the raw slug.
@@ -504,17 +503,6 @@ export function AdminInterestSuggestionsClient({
           </div>
         )}
       </section>
-
-      <AdminCategoriesSection
-        adminId={adminId}
-        categories={categories}
-        interests={interests}
-        categoryName={categoryName}
-        onChange={(next) => {
-          setCategories(next);
-          invalidateInterestCategories();
-        }}
-      />
 
       <Modal
         open={!!approveTarget}

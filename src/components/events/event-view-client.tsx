@@ -1,5 +1,6 @@
 "use client";
 
+import { ReportButton } from "@/components/social/report-button";
 import { useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { MapPin, Calendar, MessageCircle, Link as LinkIcon, Share2, Users } from "lucide-react";
@@ -377,6 +378,12 @@ export function EventViewClient({
                 style={{ background: "#fdecec", borderColor: "#f3c8c8", color: "#c42b2b" }}
               >
                 {error}
+              </div>
+            )}
+
+            {!isOrganizer && (
+              <div className="mt-3">
+                <ReportButton reporterId={userId} targetType="event" targetId={event.id} />
               </div>
             )}
 

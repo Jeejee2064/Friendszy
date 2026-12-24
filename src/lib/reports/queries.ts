@@ -3,13 +3,23 @@ import type { Database } from "@/types/supabase";
 
 type Client = SupabaseClient<Database>;
 
+export type ReportTargetType =
+  | "profile"
+  | "message"
+  | "partner_listing"
+  | "event"
+  | "event_message"
+  | "group"
+  | "group_message"
+  | "partner_review";
+
 export type ReportRow = Database["public"]["Tables"]["reports"]["Row"];
 export type ReportStatus = "open" | "reviewing" | "resolved" | "dismissed";
 
 export async function createReport(
   supabase: Client,
   reporterId: string,
-  targetType: "profile" | "message" | "partner_listing" | "event" | "event_message",
+  targetType: ReportTargetType,
   targetId: string,
   reason: string
 ) {

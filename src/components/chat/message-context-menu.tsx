@@ -16,6 +16,8 @@ export function MessageContextMenu({
   onReact,
   onReply,
   onDelete,
+  onReport,
+  onBlock,
   replyLabel,
   deleteLabel,
   children,
@@ -26,6 +28,11 @@ export function MessageContextMenu({
   onReact: (emoji: string) => void;
   onReply: () => void;
   onDelete: () => void;
+  // Messages des autres seulement (chats de groupe / d'événement) : signaler
+  // le message ou bloquer son auteur — exigé pour tout contenu généré par les
+  // utilisateurs (App Store 1.2).
+  onReport?: () => void;
+  onBlock?: () => void;
   replyLabel: string;
   deleteLabel: string;
   children: ReactNode;
@@ -165,6 +172,30 @@ export function MessageContextMenu({
               className="flex items-center gap-2 whitespace-nowrap rounded-lg px-2 py-1.5 text-left text-sm font-semibold text-text hover:bg-bg"
             >
               {copied ? `✓ ${t("copied")}` : `📋 ${t("copy")}`}
+            </button>
+          )}
+          {onReport && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onReport();
+              }}
+              className="flex items-center gap-2 whitespace-nowrap rounded-lg px-2 py-1.5 text-left text-sm font-semibold text-[#c42b2b] hover:bg-[#c42b2b]/10"
+            >
+              🚩 {t("report")}
+            </button>
+          )}
+          {onBlock && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onBlock();
+              }}
+              className="flex items-center gap-2 whitespace-nowrap rounded-lg px-2 py-1.5 text-left text-sm font-semibold text-[#c42b2b] hover:bg-[#c42b2b]/10"
+            >
+              🚫 {t("block")}
             </button>
           )}
           {canDelete && (

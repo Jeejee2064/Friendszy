@@ -10,6 +10,7 @@ import type { City, Interest, InterestCategory } from "@/lib/profile/types";
 import type {
   ModerationStatus,
   ReportWithTarget,
+  ReportTargetContent,
   InterestSuggestionWithProfile,
 } from "./types";
 
@@ -96,6 +97,12 @@ async function hydrateReports(
     targetPartnerListings.map((l) => [l.id, l])
   );
 
+  const contentById = await getReportedChatContent(supabase, reports);
+  const chatSenderIds = [...contentById.values()]
+    .map((c) => c.senderId)
+    .filter((v): v is string => !!v);
+  const chatStatusById = await getModerationStatuses(supabase, chatSenderIds);
+
   return reports.map((report) => {
     const reporterProfile = report.reporter_id
       ? (reporterById.get(report.reporter_id) ?? null)
@@ -145,16 +152,139 @@ async function hydrateReports(
       };
     }
 
+    const targetContent = contentById.get(report.id) ?? null;
     return {
       ...report,
       reporterProfile,
       targetProfile: null,
       targetMessage: null,
       targetPartnerListing: null,
-      targetModerationStatus: null,
+      targetContent,
+      targetModerationStatus: targetContent?.senderId
+        ? (chatStatusById.get(targetContent.senderId) ?? null)
+        : null,
       targetCreatedAt: null,
     };
   });
+}
+
+/**
+ * Charge (au mieux : une cible illisible ou supprimée donne simplement `null`)
+ * le contenu des signalements de groupes, d'événements et de messages de leur
+ * chat, indexé par id de signalement.
+ */
+async function getReportedChatContent(
+  supabase: Client,
+  reports: ReportRow[]
+): Promise<Map<string, ReportTargetContent>> {
+  const result = new Map<string, ReportTargetContent>();
+  const idsOf = (type: string) =>
+    reports.filter((r) => r.target_type === type).map((r) => r.target_id);
+
+  const [groups, events, groupMessages, eventMessages] = await Promise.all([
+    idsOf("group").length
+      ? supabase.from("groups").select("id, name").in("id", idsOf("group"))
+      : Promise.resolve({ data: [] }),
+    idsOf("event").length
+      ? supabase.from("events").select("id, title").in("id", idsOf("event"))
+      : Promise.resolve({ data: [] }),
+    idsOf("group_message").length
+      ? supabase
+          .from("group_messages")
+          .select("id, group_id, sender_id, content, removed_at")
+          .in("id", idsOf("group_message"))
+      : Promise.resolve({ data: [] }),
+    idsOf("event_message").length
+      ? supabase
+          .from("event_messages")
+          .select("id, event_id, sender_id, content, removed_at")
+          .in("id", idsOf("event_message"))
+      : Promise.resolve({ data: [] }),
+  ]);
+
+  const reviewIds = idsOf("partner_review");
+  const { data: reviewRows } = reviewIds.length
+    ? await supabase
+        .from("partner_reviews")
+        .select("id, listing_id, author_id, content")
+        .in("id", reviewIds)
+    : { data: [] };
+  const reviews = reviewRows ?? [];
+  const groupMsgs = groupMessages.data ?? [];
+  const eventMsgs = eventMessages.data ?? [];
+  const senderProfiles = await getProfilesByIds(supabase, [
+    ...new Set([
+      ...groupMsgs.map((m) => m.sender_id),
+      ...eventMsgs.map((m) => m.sender_id),
+      ...reviews.map((r) => r.author_id),
+    ]),
+  ]);
+  const senderById = new Map(senderProfiles.map((p) => [p.id, p]));
+  const [chatGroups, chatEvents] = await Promise.all([
+    groupMsgs.length
+      ? supabase
+          .from("groups")
+          .select("id, name")
+          .in("id", [...new Set(groupMsgs.map((m) => m.group_id))])
+      : Promise.resolve({ data: [] }),
+    eventMsgs.length
+      ? supabase
+          .from("events")
+          .select("id, title")
+          .in("id", [...new Set(eventMsgs.map((m) => m.event_id))])
+      : Promise.resolve({ data: [] }),
+  ]);
+  const groupName = new Map([...(groups.data ?? []), ...(chatGroups.data ?? [])].map((g) => [g.id, g.name]));
+  const eventTitle = new Map([...(events.data ?? []), ...(chatEvents.data ?? [])].map((e) => [e.id, e.title]));
+  const groupMsgById = new Map(groupMsgs.map((m) => [m.id, m]));
+  const eventMsgById = new Map(eventMsgs.map((m) => [m.id, m]));
+  const reviewById = new Map(reviews.map((r) => [r.id, r]));
+  const { data: listingRows } = reviews.length
+    ? await supabase
+        .from("partner_listings")
+        .select("id, name")
+        .in("id", [...new Set(reviews.map((r) => r.listing_id))])
+    : { data: [] };
+  const listingName = new Map((listingRows ?? []).map((l) => [l.id, l.name]));
+
+  for (const r of reports) {
+    if (r.target_type === "group") {
+      result.set(r.id, {
+        kind: "group", title: groupName.get(r.target_id) ?? null, content: null,
+        removed: false, senderId: null, senderProfile: null,
+      });
+    } else if (r.target_type === "event") {
+      result.set(r.id, {
+        kind: "event", title: eventTitle.get(r.target_id) ?? null, content: null,
+        removed: false, senderId: null, senderProfile: null,
+      });
+    } else if (r.target_type === "group_message") {
+      const m = groupMsgById.get(r.target_id);
+      if (m) {
+        result.set(r.id, {
+          kind: "group_message", title: groupName.get(m.group_id) ?? null, content: m.content,
+          removed: !!m.removed_at, senderId: m.sender_id, senderProfile: senderById.get(m.sender_id) ?? null,
+        });
+      }
+    } else if (r.target_type === "partner_review") {
+      const rv = reviewById.get(r.target_id);
+      if (rv) {
+        result.set(r.id, {
+          kind: "partner_review", title: listingName.get(rv.listing_id) ?? null, content: rv.content,
+          removed: false, senderId: rv.author_id, senderProfile: senderById.get(rv.author_id) ?? null,
+        });
+      }
+    } else if (r.target_type === "event_message") {
+      const m = eventMsgById.get(r.target_id);
+      if (m) {
+        result.set(r.id, {
+          kind: "event_message", title: eventTitle.get(m.event_id) ?? null, content: m.content,
+          removed: !!m.removed_at, senderId: m.sender_id, senderProfile: senderById.get(m.sender_id) ?? null,
+        });
+      }
+    }
+  }
+  return result;
 }
 
 export async function listOpenReportsWithTargets(
@@ -401,6 +531,7 @@ type InterestCategoryInput = {
   labelFr: string;
   labelEn: string;
   labelEs: string | null;
+  emoji: string | null;
   sortOrder: number;
 };
 
@@ -416,6 +547,7 @@ export async function createInterestCategory(
       label_fr: category.labelFr,
       label_en: category.labelEn,
       label_es: category.labelEs,
+      emoji: category.emoji,
       sort_order: category.sortOrder,
     })
     .select("*")
@@ -436,6 +568,7 @@ export async function updateInterestCategory(
       label_fr: category.labelFr,
       label_en: category.labelEn,
       label_es: category.labelEs,
+      emoji: category.emoji,
       sort_order: category.sortOrder,
     })
     .eq("slug", slug)

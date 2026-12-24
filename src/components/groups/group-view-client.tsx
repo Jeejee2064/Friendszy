@@ -1,5 +1,6 @@
 "use client";
 
+import { ReportButton } from "@/components/social/report-button";
 import { LinkifiedText } from "@/components/ui/linkified-text";
 import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -152,9 +153,12 @@ export function GroupViewClient({
           </div>
         </div>
       </div>
-      {isActiveMember && (
+      {(isActiveMember || myRole !== "creator") && (
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          {canInvite && (
+          {myRole !== "creator" && (
+            <ReportButton reporterId={userId} targetType="group" targetId={group.id} compact />
+          )}
+          {isActiveMember && canInvite && (
             <button
               type="button"
               onClick={() => setInviteOpen(true)}
@@ -164,7 +168,7 @@ export function GroupViewClient({
               {t("invite")}
             </button>
           )}
-          {isAdminOrCreator && (
+          {isActiveMember && isAdminOrCreator && (
             <Link
               href={`/groups/${group.id}/settings`}
               className="rounded-full border border-border px-3 py-1.5 text-sm font-bold text-text sm:px-4 sm:py-2"

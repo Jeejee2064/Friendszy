@@ -29,6 +29,8 @@ export function EventMessageBubble({
   onToggleReaction,
   onJumpToMessage,
   onDelete,
+  onReport,
+  onBlock,
   replyLabel,
   deleteLabel,
   youLabel,
@@ -57,6 +59,8 @@ export function EventMessageBubble({
   onToggleReaction: (emoji: string) => void;
   onJumpToMessage: (messageId: string) => void;
   onDelete: () => void;
+  onReport?: () => void;
+  onBlock?: () => void;
   replyLabel: string;
   deleteLabel: string;
   youLabel: string;
@@ -102,6 +106,8 @@ export function EventMessageBubble({
           onReply={onReply}
           onReact={onToggleReaction}
           onDelete={onDelete}
+          onReport={isMine || isRemoved ? undefined : onReport}
+          onBlock={isMine || isRemoved ? undefined : onBlock}
           replyLabel={replyLabel}
           deleteLabel={deleteLabel}
         >

@@ -77,11 +77,16 @@ export function useInterestCategories() {
     return rank(a) - rank(b) || a.localeCompare(b);
   }
 
+  /** Emoji chosen for the category itself, or null (caller falls back to an interest's emoji). */
+  function categoryEmoji(slug: string): string | null {
+    return categories.find((x) => x.slug === slug)?.emoji || null;
+  }
+
   /** Label for a slug, or null when the table has no such row (caller falls back to messages). */
   function labelFor(slug: string, locale: string): string | null {
     const c = categories.find((x) => x.slug === slug);
     return c ? localizedCategoryLabel(c, locale) : null;
   }
 
-  return { categories, compareSlugs, labelFor };
+  return { categories, compareSlugs, labelFor, categoryEmoji };
 }

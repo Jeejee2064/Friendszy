@@ -366,6 +366,15 @@ export default function LoginPage() {
                   />
                   <span>
                     {t.rich("privacyConsent", {
+                      terms: (chunks) => (
+                        <Link
+                          href="/terms"
+                          target="_blank"
+                          className="font-semibold text-teal-ink hover:underline"
+                        >
+                          {chunks}
+                        </Link>
+                      ),
                       link: (chunks) => (
                         <Link
                           href="/privacy"

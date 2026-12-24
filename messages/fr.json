@@ -1,7 +1,9 @@
 {
   "MessageMenu": {
     "copy": "Copier",
-    "copied": "Copié"
+    "copied": "Copié",
+    "report": "Signaler le message",
+    "block": "Bloquer cet utilisateur"
   },
   "Metadata": {
     "title": "Friendszy – Fais de nouveaux amis près de chez toi",
@@ -50,8 +52,8 @@
     "loadingSession": "Chargement...",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
-    "privacyConsent": "J'ai lu et j'accepte la <link>politique de confidentialité</link>.",
-    "privacyRequired": "Tu dois accepter la politique de confidentialité pour créer un compte.",
+    "privacyConsent": "J'ai lu et j'accepte les <terms>conditions d'utilisation et règles de la communauté</terms> ainsi que la <link>politique de confidentialité</link>.",
+    "privacyRequired": "Tu dois accepter les conditions d'utilisation et la politique de confidentialité pour créer un compte.",
     "resetPassword": {
       "requestTitle": "Mot de passe oublié",
       "email": "Courriel",
@@ -484,6 +486,7 @@
     "modalTitlePartnerListing": "Signaler cette activité",
     "modalTitleEvent": "Signaler cet événement",
     "modalTitleEventMessage": "Signaler ce message",
+    "modalTitleGroup": "Signaler ce groupe",
     "reasons": {
       "harassment": "Harcèlement ou intimidation",
       "inappropriate_content": "Contenu inapproprié",
@@ -801,6 +804,11 @@
     "targetTypeMessage": "Message",
     "targetTypePartnerListing": "Fiche partenaire",
     "targetTypeUnsupported": "Type de signalement non pris en charge",
+    "targetType_partner_review": "Avis sur une fiche partenaire",
+    "targetType_group": "Groupe",
+    "targetType_group_message": "Message de groupe",
+    "targetType_event": "Événement",
+    "targetType_event_message": "Message d'événement",
     "reasonLabel": "Motif",
     "dateLabel": "Date",
     "messageRemovedPlaceholder": "Message retiré",
@@ -1003,7 +1011,22 @@
       "partners": "Partenaires",
       "interestSuggestions": "Intérêts",
       "cities": "Villes",
-      "logs": "Journal"
+      "logs": "Journal",
+      "section": {
+        "overview": "Pilotage",
+        "community": "Communauté",
+        "content": "Contenu",
+        "catalogue": "Référentiel",
+        "system": "Système"
+      },
+      "events": "Événements",
+      "groups": "Groupes",
+      "reviews": "Avis",
+      "categories": "Catégories",
+      "label": "Navigation admin",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu",
+      "pendingAria": "{count} en attente"
     },
     "logs": {
       "title": "Journal des actions admin",
@@ -1035,7 +1058,29 @@
       "topCitiesChartTitle": "Top 5 des villes",
       "recentReportsTitle": "Derniers signalements en attente",
       "noPendingReports": "Aucun signalement en attente.",
-      "moderateLink": "Modérer"
+      "moderateLink": "Modérer",
+      "subtitle": "Ce qui demande ton attention, et tout ce que tu peux gérer.",
+      "todoTitle": "À traiter",
+      "todoReports": "Signalements",
+      "todoPartners": "Fiches partenaires",
+      "todoInterests": "Suggestions d'intérêts",
+      "todoDone": "Rien en attente",
+      "manageTitle": "Gérer",
+      "manageEvents": "Événements",
+      "manageEventsHint": "{count} à venir",
+      "manageGroups": "Groupes",
+      "manageGroupsHint": "{count} au total",
+      "managePartners": "Partenaires",
+      "managePartnersHint": "{count} fiches actives",
+      "manageReviews": "Avis partenaires",
+      "manageReviewsHint": "{count} au total",
+      "manageCategories": "Catégories d'intérêts",
+      "manageCategoriesHint": "Ajouter, renommer, choisir l'emoji",
+      "manageInterests": "Intérêts",
+      "manageInterestsHint": "Catalogue et suggestions",
+      "manageCities": "Villes",
+      "manageMembers": "Membres",
+      "activityTitle": "Activité"
     },
     "analytics": {
       "title": "Analytics",
@@ -1088,6 +1133,49 @@
       "passwordLabel": "Mot de passe",
       "submit": "Accéder",
       "error": "Mot de passe incorrect."
+    },
+    "content": {
+      "search": "Rechercher",
+      "count": "{count} résultats",
+      "delete": "Supprimer",
+      "cancel": "Annuler",
+      "confirmDelete": "Supprimer",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "pageOf": "Page {page} sur {total}"
+    },
+    "events": {
+      "title": "Événements",
+      "description": "Tous les événements créés par la communauté. Supprime ceux qui ne respectent pas les règles.",
+      "empty": "Aucun événement.",
+      "deleteTitle": "Supprimer « {name} » ?",
+      "deleteBody": "L'événement, ses inscriptions et sa discussion seront supprimés définitivement. Cette action ne peut pas être annulée.",
+      "registrations": "{count} inscrits",
+      "registrationsOfCapacity": "{count}/{capacity} inscrits",
+      "past": "passé"
+    },
+    "groups": {
+      "title": "Groupes",
+      "description": "Tous les groupes de la communauté. Supprime ceux qui ne respectent pas les règles.",
+      "empty": "Aucun groupe.",
+      "deleteTitle": "Supprimer « {name} » ?",
+      "deleteBody": "Le groupe, ses membres et sa discussion seront supprimés définitivement. Cette action ne peut pas être annulée.",
+      "members": "{count}/{max} membres",
+      "created": "créé le {date}"
+    },
+    "reviews": {
+      "title": "Avis partenaires",
+      "description": "Les avis publiés sur les fiches partenaires. Supprime ceux qui sont inappropriés.",
+      "empty": "Aucun avis.",
+      "deleteTitle": "Supprimer cet avis ?",
+      "deleteBody": "L'avis sera supprimé définitivement. Cette action ne peut pas être annulée.",
+      "unknownListing": "Fiche supprimée",
+      "photoOnly": "(photos seulement)",
+      "photos": "{count} photo(s)"
+    },
+    "categoriesPage": {
+      "title": "Catégories d'intérêts",
+      "description": "Crée tes propres catégories, choisis leur emoji et leur ordre. Une catégorie ne peut être supprimée que si elle est vide."
     }
   },
   "Suspended": {
@@ -1317,11 +1405,26 @@
     "contactBody": "Écris-nous à <email></email>. Nous répondons dès que possible. Pour un signalement urgent concernant la sécurité de quelqu'un, utilise aussi le bouton « Signaler » dans l'application.",
     "faqTitle": "Questions fréquentes",
     "faq": [
-      { "q": "Je n'ai pas reçu le courriel de confirmation.", "a": "Vérifie tes courriels indésirables, puis réessaie de te connecter pour demander un nouvel envoi. Si rien n'arrive, écris-nous depuis l'adresse utilisée à l'inscription." },
-      { "q": "J'ai oublié mon mot de passe.", "a": "Sur la page de connexion, touche « Mot de passe oublié » et suis le lien reçu par courriel pour en choisir un nouveau." },
-      { "q": "Comment signaler ou bloquer quelqu'un ?", "a": "Depuis le profil ou la conversation de la personne, utilise les options « Signaler » ou « Bloquer ». Notre équipe examine chaque signalement." },
-      { "q": "Comment supprimer mon compte ?", "a": "Dans Profil, puis Réglages, touche « Supprimer mon compte ». Tu peux aussi faire la demande sans te connecter depuis la page de suppression de compte." },
-      { "q": "Mon compte est suspendu. Que faire ?", "a": "Écris-nous depuis l'adresse courriel de ton compte en expliquant la situation. Nous examinerons ta demande." }
+      {
+        "q": "Je n'ai pas reçu le courriel de confirmation.",
+        "a": "Vérifie tes courriels indésirables, puis réessaie de te connecter pour demander un nouvel envoi. Si rien n'arrive, écris-nous depuis l'adresse utilisée à l'inscription."
+      },
+      {
+        "q": "J'ai oublié mon mot de passe.",
+        "a": "Sur la page de connexion, touche « Mot de passe oublié » et suis le lien reçu par courriel pour en choisir un nouveau."
+      },
+      {
+        "q": "Comment signaler ou bloquer quelqu'un ?",
+        "a": "Depuis le profil ou la conversation de la personne, utilise les options « Signaler » ou « Bloquer ». Notre équipe examine chaque signalement."
+      },
+      {
+        "q": "Comment supprimer mon compte ?",
+        "a": "Dans Profil, puis Réglages, touche « Supprimer mon compte ». Tu peux aussi faire la demande sans te connecter depuis la page de suppression de compte."
+      },
+      {
+        "q": "Mon compte est suspendu. Que faire ?",
+        "a": "Écris-nous depuis l'adresse courriel de ton compte en expliquant la situation. Nous examinerons ta demande."
+      }
     ],
     "linksTitle": "Autres pages utiles",
     "privacyLink": "Politique de confidentialité",

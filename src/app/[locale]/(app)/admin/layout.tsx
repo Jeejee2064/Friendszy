@@ -57,8 +57,8 @@ export default async function AdminLayout({
         pendingPartnersCount={pendingPartnersCount}
         pendingInterestSuggestionsCount={pendingInterestSuggestionsCount}
       />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-border bg-card px-6 py-4">
+      <div className="flex min-w-0 flex-1 flex-col pt-14 md:pt-0">
+        <header className="flex items-center justify-between border-b border-border bg-card px-4 py-3 md:px-6 md:py-4">
           <p className="text-sm font-bold text-text">{adminName}</p>
           <SignOutButton
             iconOnly={false}

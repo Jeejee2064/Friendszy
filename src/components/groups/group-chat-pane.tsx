@@ -17,6 +17,7 @@ import type { GroupMessageRow, GroupMessageReactionRow } from "@/lib/groups/type
 import { getProfilesByIds } from "@/lib/profile/queries";
 import type { ProfileSummary } from "@/lib/profile/types";
 import { GroupMessageBubble } from "@/components/groups/group-message-bubble";
+import { useChatModeration } from "@/components/chat/use-chat-moderation";
 import { ReplyPreviewBar } from "@/components/chat/reply-preview-bar";
 import { TypingIndicator } from "@/components/chat/typing-indicator";
 import { typingLabel } from "@/lib/chat/typing-label";
@@ -79,6 +80,15 @@ export function GroupChatPane({
   const typingStaleTimeoutsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const messagesById = useMemo(() => new Map(messages.map((m) => [m.id, m])), [messages]);
+  const { blockedIds, reportMessage, blockSender, modals } = useChatModeration(
+    userId,
+    "group_message"
+  );
+  // Les messages des personnes que j'ai bloquées sont masqués.
+  const visibleMessages = useMemo(
+    () => messages.filter((m) => !blockedIds.has(m.sender_id)),
+    [messages, blockedIds]
+  );
   const reactionsByMessageId = useMemo(() => {
     const map = new Map<string, GroupMessageReactionRow[]>();
     for (const r of reactions) {
@@ -510,12 +520,12 @@ export function GroupChatPane({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
-        {messages.length === 0 ? (
+        {visibleMessages.length === 0 ? (
           <p className="text-center text-sm text-muted">{t("noMessagesYet")}</p>
         ) : (
-          messages.map((message, i) => {
+          visibleMessages.map((message, i) => {
             const date = new Date(message.created_at);
-            const prevDate = i > 0 ? new Date(messages[i - 1].created_at) : null;
+            const prevDate = i > 0 ? new Date(visibleMessages[i - 1].created_at) : null;
             const showDivider = !prevDate || date.toDateString() !== prevDate.toDateString();
 
             const repliedTo = message.reply_to_id
@@ -554,7 +564,9 @@ export function GroupChatPane({
                           isMine: repliedTo?.sender_id === userId,
                           senderName: repliedTo ? nameFor(repliedTo.sender_id) : tCommon("deletedUser"),
                           content:
-                            repliedTo && !repliedTo.removed_at ? repliedTo.content : null,
+                            repliedTo && !repliedTo.removed_at && !blockedIds.has(repliedTo.sender_id)
+                              ? repliedTo.content
+                              : null,
                         }
                       : null
                   }
@@ -564,6 +576,8 @@ export function GroupChatPane({
                   onToggleReaction={(emoji) => toggleReaction(message.id, emoji)}
                   onJumpToMessage={jumpToMessage}
                   onDelete={() => handleRemove(message.id)}
+                  onReport={() => reportMessage(message.id)}
+                  onBlock={() => blockSender(message.sender_id, nameFor(message.sender_id))}
                   replyLabel={t("reply")}
                   deleteLabel={t("deleteMessage")}
                   youLabel={tCommon("you")}
@@ -576,6 +590,7 @@ export function GroupChatPane({
         )}
         <div ref={bottomRef} />
       </div>
+      {modals}
 
       <TypingIndicator
         label={typingLabel(

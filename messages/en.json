@@ -1,7 +1,9 @@
 {
   "MessageMenu": {
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "report": "Report message",
+    "block": "Block this user"
   },
   "Metadata": {
     "title": "Friendszy – Make new friends near you",
@@ -50,8 +52,8 @@
     "loadingSession": "Loading...",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "privacyConsent": "I have read and accept the <link>Privacy Policy</link>.",
-    "privacyRequired": "You must accept the Privacy Policy to create an account.",
+    "privacyConsent": "I have read and accept the <terms>Terms of Use and Community Rules</terms> and the <link>Privacy Policy</link>.",
+    "privacyRequired": "You must accept the Terms of Use and the Privacy Policy to create an account.",
     "resetPassword": {
       "requestTitle": "Forgot password",
       "email": "Email",
@@ -484,6 +486,7 @@
     "modalTitlePartnerListing": "Report this activity",
     "modalTitleEvent": "Report this event",
     "modalTitleEventMessage": "Report this message",
+    "modalTitleGroup": "Report this group",
     "reasons": {
       "harassment": "Harassment or bullying",
       "inappropriate_content": "Inappropriate content",
@@ -801,6 +804,11 @@
     "targetTypeMessage": "Message",
     "targetTypePartnerListing": "Partner listing",
     "targetTypeUnsupported": "Unsupported report type",
+    "targetType_partner_review": "Partner listing review",
+    "targetType_group": "Group",
+    "targetType_group_message": "Group message",
+    "targetType_event": "Event",
+    "targetType_event_message": "Event message",
     "reasonLabel": "Reason",
     "dateLabel": "Date",
     "messageRemovedPlaceholder": "Message removed",
@@ -1003,7 +1011,22 @@
       "partners": "Partners",
       "interestSuggestions": "Interests",
       "cities": "Cities",
-      "logs": "Logs"
+      "logs": "Logs",
+      "section": {
+        "overview": "Overview",
+        "community": "Community",
+        "content": "Content",
+        "catalogue": "Catalogue",
+        "system": "System"
+      },
+      "events": "Events",
+      "groups": "Groups",
+      "reviews": "Reviews",
+      "categories": "Categories",
+      "label": "Admin navigation",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "pendingAria": "{count} pending"
     },
     "logs": {
       "title": "Admin action log",
@@ -1035,7 +1058,29 @@
       "topCitiesChartTitle": "Top 5 cities",
       "recentReportsTitle": "Latest pending reports",
       "noPendingReports": "No pending reports.",
-      "moderateLink": "Moderate"
+      "moderateLink": "Moderate",
+      "subtitle": "What needs your attention, and everything you can manage.",
+      "todoTitle": "To review",
+      "todoReports": "Reports",
+      "todoPartners": "Partner listings",
+      "todoInterests": "Interest suggestions",
+      "todoDone": "Nothing pending",
+      "manageTitle": "Manage",
+      "manageEvents": "Events",
+      "manageEventsHint": "{count} upcoming",
+      "manageGroups": "Groups",
+      "manageGroupsHint": "{count} in total",
+      "managePartners": "Partners",
+      "managePartnersHint": "{count} active listings",
+      "manageReviews": "Partner reviews",
+      "manageReviewsHint": "{count} in total",
+      "manageCategories": "Interest categories",
+      "manageCategoriesHint": "Add, rename, pick the emoji",
+      "manageInterests": "Interests",
+      "manageInterestsHint": "Catalogue and suggestions",
+      "manageCities": "Cities",
+      "manageMembers": "Members",
+      "activityTitle": "Activity"
     },
     "analytics": {
       "title": "Analytics",
@@ -1088,6 +1133,49 @@
       "passwordLabel": "Password",
       "submit": "Enter",
       "error": "Incorrect password."
+    },
+    "content": {
+      "search": "Search",
+      "count": "{count} results",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "confirmDelete": "Delete",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}"
+    },
+    "events": {
+      "title": "Events",
+      "description": "Every event created by the community. Delete those that break the rules.",
+      "empty": "No events.",
+      "deleteTitle": "Delete \"{name}\"?",
+      "deleteBody": "The event, its registrations and its chat will be permanently deleted. This cannot be undone.",
+      "registrations": "{count} registered",
+      "registrationsOfCapacity": "{count}/{capacity} registered",
+      "past": "past"
+    },
+    "groups": {
+      "title": "Groups",
+      "description": "Every group in the community. Delete those that break the rules.",
+      "empty": "No groups.",
+      "deleteTitle": "Delete \"{name}\"?",
+      "deleteBody": "The group, its members and its chat will be permanently deleted. This cannot be undone.",
+      "members": "{count}/{max} members",
+      "created": "created {date}"
+    },
+    "reviews": {
+      "title": "Partner reviews",
+      "description": "Reviews posted on partner listings. Delete inappropriate ones.",
+      "empty": "No reviews.",
+      "deleteTitle": "Delete this review?",
+      "deleteBody": "The review will be permanently deleted. This cannot be undone.",
+      "unknownListing": "Deleted listing",
+      "photoOnly": "(photos only)",
+      "photos": "{count} photo(s)"
+    },
+    "categoriesPage": {
+      "title": "Interest categories",
+      "description": "Create your own categories and choose their emoji and order. A category can only be deleted when it is empty."
     }
   },
   "Suspended": {
@@ -1317,11 +1405,26 @@
     "contactBody": "Write to us at <email></email>. We reply as soon as possible. For an urgent report about someone's safety, also use the \"Report\" button in the app.",
     "faqTitle": "Frequently asked questions",
     "faq": [
-      { "q": "I didn't receive the confirmation email.", "a": "Check your spam folder, then try signing in again to request a new one. If nothing arrives, write to us from the address you signed up with." },
-      { "q": "I forgot my password.", "a": "On the sign-in page, tap \"Forgot password\" and follow the link sent by email to choose a new one." },
-      { "q": "How do I report or block someone?", "a": "From the person's profile or conversation, use the \"Report\" or \"Block\" options. Our team reviews every report." },
-      { "q": "How do I delete my account?", "a": "In Profile, then Settings, tap \"Delete my account\". You can also make the request without signing in from the account deletion page." },
-      { "q": "My account is suspended. What should I do?", "a": "Write to us from your account's email address and explain the situation. We will review your request." }
+      {
+        "q": "I didn't receive the confirmation email.",
+        "a": "Check your spam folder, then try signing in again to request a new one. If nothing arrives, write to us from the address you signed up with."
+      },
+      {
+        "q": "I forgot my password.",
+        "a": "On the sign-in page, tap \"Forgot password\" and follow the link sent by email to choose a new one."
+      },
+      {
+        "q": "How do I report or block someone?",
+        "a": "From the person's profile or conversation, use the \"Report\" or \"Block\" options. Our team reviews every report."
+      },
+      {
+        "q": "How do I delete my account?",
+        "a": "In Profile, then Settings, tap \"Delete my account\". You can also make the request without signing in from the account deletion page."
+      },
+      {
+        "q": "My account is suspended. What should I do?",
+        "a": "Write to us from your account's email address and explain the situation. We will review your request."
+      }
     ],
     "linksTitle": "Other useful pages",
     "privacyLink": "Privacy policy",

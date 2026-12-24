@@ -13,12 +13,14 @@ import {
 } from "@/lib/partners/reviews";
 import { getProfilesByIds } from "@/lib/profile/queries";
 import type { ProfileSummary } from "@/lib/profile/types";
+import { ReportModal } from "@/components/social/report-button";
 import { PhotoPicker } from "@/components/media/photo-picker";
 import { PhotoLightbox } from "@/components/media/photo-lightbox";
 
 export function PartnerReviews({ listingId, userId }: { listingId: string; userId: string }) {
   const t = useTranslations("PartnerReviews");
   const tCommon = useTranslations("Common");
+  const tReport = useTranslations("Report");
   const format = useFormatter();
 
   const [reviews, setReviews] = useState<PartnerReviewRow[]>([]);
@@ -28,6 +30,7 @@ export function PartnerReviews({ listingId, userId }: { listingId: string; userI
   const [photos, setPhotos] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
+  const [reportingReviewId, setReportingReviewId] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ urls: string[]; index: number } | null>(null);
 
   async function loadAuthors(rows: PartnerReviewRow[]) {
@@ -155,6 +158,15 @@ export function PartnerReviews({ listingId, userId }: { listingId: string; userI
                   <span className="text-xs text-muted">
                     {format.dateTime(new Date(review.created_at), { dateStyle: "medium" })}
                   </span>
+                  {review.author_id !== userId && (
+                    <button
+                      type="button"
+                      onClick={() => setReportingReviewId(review.id)}
+                      className="ml-auto text-xs font-semibold text-[#c42b2b] hover:underline"
+                    >
+                      {tReport("action")}
+                    </button>
+                  )}
                   {review.author_id === userId && (
                     <button
                       type="button"
@@ -191,6 +203,15 @@ export function PartnerReviews({ listingId, userId }: { listingId: string; userI
           );
         })}
       </div>
+
+      {reportingReviewId && (
+        <ReportModal
+          reporterId={userId}
+          targetType="partner_review"
+          targetId={reportingReviewId}
+          onClose={() => setReportingReviewId(null)}
+        />
+      )}
 
       {lightbox && (
         <PhotoLightbox

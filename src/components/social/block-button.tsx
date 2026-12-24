@@ -9,29 +9,31 @@ import { blockUser } from "@/lib/blocks/queries";
 import { Modal } from "@/components/ui/modal";
 import { Notice } from "@/components/ui/notice";
 
-export function BlockButton({
+/**
+ * Confirmation de blocage (sans bouton déclencheur). À monter seulement quand
+ * elle doit être visible. Utilisée par BlockButton et par le menu contextuel
+ * des messages de groupe / d'événement.
+ */
+export function BlockModal({
   blockerId,
   blockedId,
   blockedName,
+  onClose,
   onBlocked,
-  compact = false,
 }: {
   blockerId: string;
   blockedId: string;
   blockedName?: string | null;
-  onBlocked?: () => void;
-  compact?: boolean;
+  onClose: () => void;
+  onBlocked: () => void;
 }) {
   const t = useTranslations("Report");
-  const router = useRouter();
-  const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
 
   function closeModal() {
     if (pending) return;
-    setOpen(false);
-    setError(false);
+    onClose();
   }
 
   async function handleConfirm() {
@@ -40,12 +42,7 @@ export function BlockButton({
     try {
       const supabase = createClient();
       await blockUser(supabase, blockerId, blockedId);
-      setOpen(false);
-      if (onBlocked) {
-        onBlocked();
-      } else {
-        router.refresh();
-      }
+      onBlocked();
     } catch {
       setError(true);
       setPending(false);
@@ -53,24 +50,7 @@ export function BlockButton({
   }
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        title={compact ? t("blockAction") : undefined}
-        aria-label={compact ? t("blockAction") : undefined}
-        style={{ color: "#c42b2b" }}
-        className={
-          compact
-            ? "flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-[#c42b2b] hover:bg-[#fdecec]"
-            : "inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-sm font-semibold transition-colors hover:border-[#c42b2b] hover:bg-[#fdecec]"
-        }
-      >
-        <Ban className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} strokeWidth={2} aria-hidden />
-        {!compact && t("blockAction")}
-      </button>
-
-      <Modal open={open} onClose={closeModal} title={t("confirmBlockTitle")}>
+    <Modal open onClose={closeModal} title={t("confirmBlockTitle")}>
         <div className="flex flex-col gap-3">
           <p className="text-sm text-muted">
             {t("confirmBlockBody", { name: blockedName ?? "" })}
@@ -99,6 +79,57 @@ export function BlockButton({
           </div>
         </div>
       </Modal>
+  );
+}
+
+export function BlockButton({
+  blockerId,
+  blockedId,
+  blockedName,
+  onBlocked,
+  compact = false,
+}: {
+  blockerId: string;
+  blockedId: string;
+  blockedName?: string | null;
+  onBlocked?: () => void;
+  compact?: boolean;
+}) {
+  const t = useTranslations("Report");
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        title={compact ? t("blockAction") : undefined}
+        aria-label={compact ? t("blockAction") : undefined}
+        style={{ color: "#c42b2b" }}
+        className={
+          compact
+            ? "flex h-11 w-11 items-center justify-center rounded-full border border-border transition-colors hover:border-[#c42b2b] hover:bg-[#fdecec]"
+            : "inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-sm font-semibold transition-colors hover:border-[#c42b2b] hover:bg-[#fdecec]"
+        }
+      >
+        <Ban className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} strokeWidth={2} aria-hidden />
+        {!compact && t("blockAction")}
+      </button>
+
+      {open && (
+        <BlockModal
+          blockerId={blockerId}
+          blockedId={blockedId}
+          blockedName={blockedName}
+          onClose={() => setOpen(false)}
+          onBlocked={() => {
+            setOpen(false);
+            if (onBlocked) onBlocked();
+            else router.refresh();
+          }}
+        />
+      )}
     </>
   );
 }

@@ -4,6 +4,9 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { DashboardKpis } from "@/lib/admin/dashboard-queries";
 import type { ReportWithTarget } from "@/lib/admin/types";
+import type { ContentCounts } from "@/lib/admin/content-queries";
+import { AdminIcons, type AdminIconName } from "@/components/admin/admin-icons";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 function variationLabel(current: number, previous: number): string | null {
   if (previous === 0) return current > 0 ? "+100%" : null;
@@ -100,19 +103,111 @@ function TopCitiesChart({ data }: { data: { city: string; count: number }[] }) {
   );
 }
 
+function TodoCard({
+  href,
+  label,
+  count,
+  doneLabel,
+}: {
+  href: string;
+  label: string;
+  count: number;
+  doneLabel: string;
+}) {
+  const pending = count > 0;
+  return (
+    <Link
+      href={href}
+      className={`group flex items-center justify-between gap-3 rounded-2xl border p-4 transition-shadow hover:shadow-md ${
+        pending ? "border-[#f3c8c8] bg-[#fdecec]" : "border-border bg-card"
+      }`}
+    >
+      <div className="min-w-0">
+        <p className={`text-3xl font-extrabold ${pending ? "text-[#c42b2b]" : "text-teal-ink"}`}>
+          {pending ? count : "✓"}
+        </p>
+        <p className="mt-0.5 text-sm font-semibold text-text">{label}</p>
+        {!pending && <p className="text-xs text-muted">{doneLabel}</p>}
+      </div>
+      <AdminIcons.arrow className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
+function ManageLink({
+  href,
+  icon,
+  label,
+  hint,
+}: {
+  href: string;
+  icon: AdminIconName;
+  label: string;
+  hint?: string;
+}) {
+  const Icon = AdminIcons[icon];
+  return (
+    <Link
+      href={href}
+      className="flex min-h-14 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-teal2"
+    >
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-bg text-teal-ink">
+        <Icon width={18} height={18} />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-bold text-text">{label}</span>
+        {hint && <span className="block truncate text-xs text-muted">{hint}</span>}
+      </span>
+    </Link>
+  );
+}
+
 export function AdminDashboardClient({
   kpis,
   recentReports,
+  content,
+  todo,
 }: {
   kpis: DashboardKpis;
   recentReports: ReportWithTarget[];
+  content: ContentCounts;
+  todo: { reports: number; partners: number; interests: number };
 }) {
   const t = useTranslations("Admin.dashboard");
   const tCommon = useTranslations("Common");
 
   return (
-    <div className="p-6 md:p-10">
-      <h1 className="mb-6 text-2xl font-extrabold text-text">{t("title")}</h1>
+    <div className="p-4 md:p-10">
+      <AdminPageHeader title={t("title")} description={t("subtitle")} />
+
+      <section aria-labelledby="todo-title" className="mb-8">
+        <h2 id="todo-title" className="mb-3 text-sm font-bold text-text">
+          {t("todoTitle")}
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <TodoCard href="/admin/moderation" label={t("todoReports")} count={todo.reports} doneLabel={t("todoDone")} />
+          <TodoCard href="/admin/partners" label={t("todoPartners")} count={todo.partners} doneLabel={t("todoDone")} />
+          <TodoCard href="/admin/interest-suggestions" label={t("todoInterests")} count={todo.interests} doneLabel={t("todoDone")} />
+        </div>
+      </section>
+
+      <section aria-labelledby="manage-title" className="mb-8">
+        <h2 id="manage-title" className="mb-3 text-sm font-bold text-text">
+          {t("manageTitle")}
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ManageLink href="/admin/events" icon="events" label={t("manageEvents")} hint={content.upcomingEvents === null ? undefined : t("manageEventsHint", { count: content.upcomingEvents })} />
+          <ManageLink href="/admin/groups" icon="groups" label={t("manageGroups")} hint={content.groups === null ? undefined : t("manageGroupsHint", { count: content.groups })} />
+          <ManageLink href="/admin/partners" icon="partners" label={t("managePartners")} hint={content.activePartners === null ? undefined : t("managePartnersHint", { count: content.activePartners })} />
+          <ManageLink href="/admin/reviews" icon="reviews" label={t("manageReviews")} hint={content.reviews === null ? undefined : t("manageReviewsHint", { count: content.reviews })} />
+          <ManageLink href="/admin/categories" icon="categories" label={t("manageCategories")} hint={t("manageCategoriesHint")} />
+          <ManageLink href="/admin/interest-suggestions" icon="interests" label={t("manageInterests")} hint={t("manageInterestsHint")} />
+          <ManageLink href="/admin/cities" icon="cities" label={t("manageCities")} />
+          <ManageLink href="/admin/members" icon="members" label={t("manageMembers")} />
+        </div>
+      </section>
+
+      <h2 className="mb-3 text-sm font-bold text-text">{t("activityTitle")}</h2>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <KpiCard

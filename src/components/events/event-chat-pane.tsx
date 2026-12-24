@@ -20,6 +20,7 @@ import { getProfilesByIds } from "@/lib/profile/queries";
 import type { ProfileSummary } from "@/lib/profile/types";
 import { PhotoPicker } from "@/components/media/photo-picker";
 import { EventMessageBubble } from "@/components/events/event-message-bubble";
+import { useChatModeration } from "@/components/chat/use-chat-moderation";
 import { ReplyPreviewBar } from "@/components/chat/reply-preview-bar";
 import { TypingIndicator } from "@/components/chat/typing-indicator";
 import { typingLabel } from "@/lib/chat/typing-label";
@@ -83,6 +84,15 @@ export function EventChatPane({
   const typingStaleTimeoutsRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const messagesById = useMemo(() => new Map(messages.map((m) => [m.id, m])), [messages]);
+  const { blockedIds, reportMessage, blockSender, modals } = useChatModeration(
+    userId,
+    "event_message"
+  );
+  // Les messages des personnes que j'ai bloquées sont masqués.
+  const visibleMessages = useMemo(
+    () => messages.filter((m) => !blockedIds.has(m.sender_id)),
+    [messages, blockedIds]
+  );
   const reactionsByMessageId = useMemo(() => {
     const map = new Map<string, EventMessageReactionRow[]>();
     for (const r of reactions) {
@@ -527,13 +537,13 @@ export function EventChatPane({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
-        {messages.length === 0 ? (
+        {visibleMessages.length === 0 ? (
           <p className="text-center text-sm text-muted">{t("noMessagesYet")}</p>
         ) : (
-          messages.map((message, i) => {
+          visibleMessages.map((message, i) => {
             const date = new Date(message.created_at);
-            const prevMessage = i > 0 ? messages[i - 1] : null;
-            const nextMessage = i < messages.length - 1 ? messages[i + 1] : null;
+            const prevMessage = i > 0 ? visibleMessages[i - 1] : null;
+            const nextMessage = i < visibleMessages.length - 1 ? visibleMessages[i + 1] : null;
             const prevDate = prevMessage ? new Date(prevMessage.created_at) : null;
             const nextDate = nextMessage ? new Date(nextMessage.created_at) : null;
             const showDivider = !prevDate || date.toDateString() !== prevDate.toDateString();
@@ -587,7 +597,9 @@ export function EventChatPane({
                           isMine: repliedTo?.sender_id === userId,
                           senderName: repliedTo ? nameFor(repliedTo.sender_id) : tCommon("deletedUser"),
                           content:
-                            repliedTo && !repliedTo.removed_at ? repliedTo.content : null,
+                            repliedTo && !repliedTo.removed_at && !blockedIds.has(repliedTo.sender_id)
+                              ? repliedTo.content
+                              : null,
                         }
                       : null
                   }
@@ -597,6 +609,8 @@ export function EventChatPane({
                   onToggleReaction={(emoji) => toggleReaction(message.id, emoji)}
                   onJumpToMessage={jumpToMessage}
                   onDelete={() => handleRemove(message.id)}
+                  onReport={() => reportMessage(message.id)}
+                  onBlock={() => blockSender(message.sender_id, nameFor(message.sender_id))}
                   replyLabel={t("reply")}
                   deleteLabel={t("deleteMessage")}
                   youLabel={tCommon("you")}
@@ -613,6 +627,7 @@ export function EventChatPane({
         )}
         <div ref={bottomRef} />
       </div>
+      {modals}
 
       <TypingIndicator
         label={typingLabel(

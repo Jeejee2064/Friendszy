@@ -7,6 +7,7 @@ import { NavTour } from "./nav-tour";
 import { getNavKeys, navTourTargetId } from "./nav-items";
 import { LocaleToggle } from "./locale-toggle";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { AppBackdrop } from "./app-backdrop";
 import { InstallPromptBanner } from "@/components/pwa/install-prompt-banner";
 import type { ProfileSummary } from "@/lib/profile/types";
 
@@ -24,7 +25,8 @@ export async function AppShell({
   const t = await getTranslations("Shell");
 
   return (
-    <div className="flex min-h-dvh bg-bg" data-app-shell>
+    <div className="flex min-h-dvh" data-app-shell>
+      <AppBackdrop />
       <aside className="app-sidebar sticky top-0 flex h-dvh w-16 shrink-0 flex-col overflow-y-auto border-r border-border bg-card pb-[max(1rem,env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pt-[max(1rem,env(safe-area-inset-top))] md:w-64">
         <Link
           href="/"

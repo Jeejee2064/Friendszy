@@ -22,6 +22,7 @@ export type InterestCategory = {
   label_fr: string;
   label_en: string;
   label_es: string | null;
+  emoji: string | null;
   sort_order: number;
   created_at: string;
 };

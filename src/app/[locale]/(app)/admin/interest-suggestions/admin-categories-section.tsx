@@ -48,6 +48,7 @@ export function AdminCategoriesSection({
   const [labelFr, setLabelFr] = useState("");
   const [labelEn, setLabelEn] = useState("");
   const [labelEs, setLabelEs] = useState("");
+  const [emoji, setEmoji] = useState("");
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
   const [sortOrder, setSortOrder] = useState("0");
@@ -66,6 +67,7 @@ export function AdminCategoriesSection({
     setLabelFr("");
     setLabelEn("");
     setLabelEs("");
+    setEmoji("");
     setSlug("");
     setSlugTouched(false);
     const max = categories.filter((c) => c.sort_order < 1000).reduce((m, c) => Math.max(m, c.sort_order), 0);
@@ -78,6 +80,7 @@ export function AdminCategoriesSection({
     setLabelFr(category.label_fr);
     setLabelEn(category.label_en);
     setLabelEs(category.label_es ?? "");
+    setEmoji(category.emoji ?? "");
     setSlug(category.slug);
     setSlugTouched(true);
     setSortOrder(String(category.sort_order));
@@ -97,6 +100,7 @@ export function AdminCategoriesSection({
       labelFr: labelFr.trim(),
       labelEn: labelEn.trim(),
       labelEs: labelEs.trim() || null,
+      emoji: emoji.trim() || null,
       sortOrder: Number.parseInt(sortOrder, 10) || 0,
     };
     try {
@@ -200,7 +204,10 @@ export function AdminCategoriesSection({
             className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm"
           >
             <span>
-              <span className="font-semibold text-text">{categoryName(category.slug)}</span>{" "}
+              <span className="font-semibold text-text">
+                {category.emoji ? `${category.emoji} ` : ""}
+                {categoryName(category.slug)}
+              </span>{" "}
               <span className="text-xs text-muted">
                 {category.slug} · {t("categoryInterestCount", { count: usageCount(category.slug) })}
               </span>
@@ -254,6 +261,16 @@ export function AdminCategoriesSection({
           <label className="flex flex-col gap-1">
             <span className={labelClass}>{t("labelEsLabel")}</span>
             <input type="text" value={labelEs} onChange={(e) => setLabelEs(e.target.value)} className={inputClass} />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={labelClass}>{t("emojiLabel")}</span>
+            <input
+              type="text"
+              value={emoji}
+              onChange={(e) => setEmoji(e.target.value)}
+              maxLength={8}
+              className={`${inputClass} w-24`}
+            />
           </label>
           <label className="flex flex-col gap-1">
             <span className={labelClass}>{t("slugLabel")}</span>

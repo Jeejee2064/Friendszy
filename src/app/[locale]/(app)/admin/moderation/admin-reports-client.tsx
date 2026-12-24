@@ -5,13 +5,21 @@ import { useLocale, useNow, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { updateReportStatus } from "@/lib/reports/queries";
+import { removeGroupMessage } from "@/lib/groups/queries";
+import { removeEventMessage } from "@/lib/events/queries";
 import { setModerationStatus, removeMessageAsAdmin, logAdminAction } from "@/lib/admin/queries";
 import { setPartnerListingActive } from "@/lib/partners/queries";
 import type { ModerationStatus, ReportWithTarget } from "@/lib/admin/types";
 import { Modal } from "@/components/ui/modal";
 import { Notice } from "@/components/ui/notice";
 
-type ConfirmKind = "suspend" | "ban" | "reactivate" | "removeMessage" | "deactivateListing";
+type ConfirmKind =
+  | "suspend"
+  | "ban"
+  | "reactivate"
+  | "removeMessage"
+  | "removeChatMessage"
+  | "deactivateListing";
 type ConfirmAction = { kind: ConfirmKind; report: ReportWithTarget };
 
 type TypeFilter = "all" | "profile" | "message" | "partner_listing";
@@ -26,6 +34,7 @@ const NEW_ACCOUNT_WINDOW_MS = 48 * 60 * 60 * 1000;
 function targetUserId(report: ReportWithTarget): string | null {
   if (report.target_type === "profile") return report.target_id;
   if (report.target_type === "message") return report.targetMessage?.sender_id ?? null;
+  if (report.targetContent?.senderId) return report.targetContent.senderId;
   return null;
 }
 
@@ -45,6 +54,9 @@ function targetDisplayName(report: ReportWithTarget, deletedLabel: string): stri
     return profileDisplayName(report.targetMessage?.senderProfile, deletedLabel);
   if (report.target_type === "partner_listing")
     return report.targetPartnerListing?.name ?? deletedLabel;
+  if (report.targetContent?.senderId)
+    return profileDisplayName(report.targetContent.senderProfile, deletedLabel);
+  if (report.targetContent) return report.targetContent.title ?? deletedLabel;
   return "";
 }
 
@@ -161,6 +173,27 @@ export function AdminReportsClient({
           actionType: "remove_message",
           targetType: "message",
           targetId: report.targetMessage.id,
+        }).catch(() => {});
+      } else if (kind === "removeChatMessage") {
+        const content = report.targetContent;
+        if (!content || (content.kind !== "group_message" && content.kind !== "event_message")) return;
+        if (content.kind === "group_message") {
+          await removeGroupMessage(supabase, report.target_id, adminId);
+        } else {
+          await removeEventMessage(supabase, report.target_id, adminId);
+        }
+        setReports((prev) =>
+          prev.map((r) =>
+            r.id === report.id && r.targetContent
+              ? { ...r, targetContent: { ...r.targetContent, removed: true } }
+              : r
+          )
+        );
+        logAdminAction(supabase, {
+          adminId,
+          actionType: "remove_message",
+          targetType: content.kind,
+          targetId: report.target_id,
         }).catch(() => {});
       } else if (kind === "deactivateListing") {
         if (!report.targetPartnerListing) return;
@@ -344,6 +377,32 @@ export function AdminReportsClient({
       );
     }
 
+    const chat = report.targetContent;
+    if (chat) {
+      const isMessage = chat.kind !== "group" && chat.kind !== "event";
+      return (
+        <div className="rounded-xl border border-border p-3">
+          <p className="text-sm font-bold text-text">
+            {t(`targetType_${chat.kind}`)}
+            {isMessage
+              ? `: ${profileDisplayName(chat.senderProfile, tCommon("deletedUser"))}`
+              : ""}
+          </p>
+          {chat.title && <p className="mt-0.5 text-xs text-muted">{chat.title}</p>}
+          {isMessage && (
+            <p className={`mt-1 text-sm ${chat.removed ? "italic text-muted" : "text-text"}`}>
+              {chat.removed ? t("messageRemovedPlaceholder") : (chat.content ?? "—")}
+            </p>
+          )}
+          {report.targetModerationStatus && (
+            <span className="mt-1 inline-block text-xs text-muted">
+              {t(`statusBadge.${report.targetModerationStatus}`)}
+            </span>
+          )}
+        </div>
+      );
+    }
+
     return <p className="text-sm italic text-muted">{t("targetTypeUnsupported")}</p>;
   }
 
@@ -393,6 +452,18 @@ export function AdminReportsClient({
             {t("actions.removeMessage")}
           </button>
         )}
+
+        {(report.targetContent?.kind === "group_message" ||
+          report.targetContent?.kind === "event_message") &&
+          !report.targetContent.removed && (
+            <button
+              type="button"
+              onClick={() => setConfirmAction({ kind: "removeChatMessage", report })}
+              className="rounded-full border border-border px-3 py-2 text-xs font-semibold text-text"
+            >
+              {t("actions.removeMessage")}
+            </button>
+          )}
 
         {report.target_type === "partner_listing" && report.targetPartnerListing?.status === "active" && (
           <button
@@ -581,7 +652,7 @@ export function AdminReportsClient({
         onClose={closeConfirm}
         title={
           confirmAction
-            ? confirmAction.kind === "removeMessage"
+            ? confirmAction.kind === "removeMessage" || confirmAction.kind === "removeChatMessage"
               ? t("confirm.removeMessageTitle")
               : t(`confirm.${confirmAction.kind}Title`)
             : undefined
@@ -590,7 +661,7 @@ export function AdminReportsClient({
         {confirmAction && (
           <div className="flex flex-col gap-3">
             <p className="text-sm text-muted">
-              {confirmAction.kind === "removeMessage"
+              {confirmAction.kind === "removeMessage" || confirmAction.kind === "removeChatMessage"
                 ? t("confirm.removeMessageBody")
                 : t(`confirm.${confirmAction.kind}Body`, {
                     name: targetDisplayName(confirmAction.report, tCommon("deletedUser")),
